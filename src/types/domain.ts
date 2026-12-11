@@ -28,6 +28,8 @@ export interface GridCell {
   waterDepthM: number;
   /** Nivel operativo derivado (estimado). */
   level: FloodLevel;
+  /** Factor de depresión del terreno (≥ 0), calibrado por zonas; reemplaza al relieve. */
+  depressionFactor?: number;
 }
 
 /** Intersección o punto del grafo vial. */
@@ -51,6 +53,10 @@ export interface RoadEdge {
   level: FloodLevel;
   /** Nombre de la vía, si se conoce. */
   name?: string;
+  /** Velocidad base de la vía en km/h (> 0). */
+  baseSpeedKmh?: number;
+  /** Celda de la grilla vinculada por el punto medio del tramo. */
+  cellId?: CellId;
 }
 
 /** Tipo de recurso de respuesta desplegable. */

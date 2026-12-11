@@ -19,4 +19,28 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Pureza del motor: sin React, DOM ni MapLibre dentro de src/engine.
+    files: ['src/engine/**/*.ts'],
+    ignores: ['src/engine/**/*.test.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['react', 'react/*', 'react-dom', 'react-dom/*', 'maplibre-gl', 'maplibre-gl/*'],
+              message: 'src/engine debe ser TypeScript puro: no importar React, ReactDOM ni MapLibre.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['scripts/**/*.ts', 'src/**/*.test.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ])
