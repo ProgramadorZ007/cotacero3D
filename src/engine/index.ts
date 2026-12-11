@@ -56,3 +56,19 @@ export {
   levelLabel,
   isBlocked,
 } from './levels';
+
+// Ruteo táctico (M2) y optimizador de motobombas (M3)
+export type { MobilityProfile, CellLevels } from './routingCore';
+export { LEVEL_2_PENALTY, cellLevelsFromGrid } from './routingCore';
+export type { RouteTargets, SafeRoute, SafeRouteRequest } from './dijkstra';
+export { findSafeRoute } from './dijkstra';
+export type {
+  PopulationNode,
+  PumpOptimizationInput,
+  PumpOptimizationResult,
+  PumpRankEntry,
+  PumpStateSummary,
+} from './greedyPumps';
+export { MAX_PUMPS, optimizePumps } from './greedyPumps';
+export type { Demand } from './demand';
+export { PERSONS_PER_LEVEL, deriveDemand } from './demand';

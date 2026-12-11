@@ -44,6 +44,8 @@ function describeEngineError(e: EngineError): string {
       return `INVALID_ZONE (${e.zone}): ${e.reason}`;
     case 'INVALID_DATASET':
       return `INVALID_DATASET (${e.field}): ${e.reason}`;
+    case 'UNKNOWN_NODE':
+      return `UNKNOWN_NODE: ${e.nodeId}`;
     default:
       return `${e.kind}: ${e.reason}`;
   }
