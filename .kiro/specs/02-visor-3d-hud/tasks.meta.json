@@ -1,0 +1,373 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Preparar dependencias, pruebas y reglas de lint": [
+      {
+        "executionId": "ef6baaa9-caaa-4d29-92cc-7ea46d61dfa0",
+        "chatSessionId": "sess_fc883b6c-1e7a-4a6d-9f8d-e0c6383395dd",
+        "timestamp": 1797011672324
+      },
+      {
+        "executionId": "ef6baaa9-caaa-4d29-92cc-7ea46d61dfa0",
+        "chatSessionId": "sess_fc883b6c-1e7a-4a6d-9f8d-e0c6383395dd",
+        "timestamp": 1797012009473
+      }
+    ],
+    "1.1 Instalar las dependencias faltantes": [
+      {
+        "executionId": "5d5c98e7-f205-46ad-ad72-e62685cef844",
+        "chatSessionId": "sess_fc883b6c-1e7a-4a6d-9f8d-e0c6383395dd",
+        "timestamp": 1797012116707
+      }
+    ],
+    "1.2 Configurar Vitest y los scripts de npm": [
+      {
+        "executionId": "5d5c98e7-f205-46ad-ad72-e62685cef844",
+        "chatSessionId": "sess_fc883b6c-1e7a-4a6d-9f8d-e0c6383395dd",
+        "timestamp": 1797012117531
+      }
+    ],
+    "1.3 Añadir las reglas de ESLint de arquitectura y tipos": [
+      {
+        "executionId": "5d5c98e7-f205-46ad-ad72-e62685cef844",
+        "chatSessionId": "sess_fc883b6c-1e7a-4a6d-9f8d-e0c6383395dd",
+        "timestamp": 1797012117962
+      }
+    ],
+    "2. Implementar funciones puras de presentación": [
+      {
+        "executionId": "09200632-def7-4c5a-9ccd-b86c5152b239",
+        "chatSessionId": "sess_110ba45c-e834-4eb1-908a-b9d116151f25",
+        "timestamp": 1797012159784
+      },
+      {
+        "executionId": "09200632-def7-4c5a-9ccd-b86c5152b239",
+        "chatSessionId": "sess_110ba45c-e834-4eb1-908a-b9d116151f25",
+        "timestamp": 1797012240900
+      }
+    ],
+    "2.1 Crear `src/ui/lib/levels.ts`": [
+      {
+        "executionId": "09200632-def7-4c5a-9ccd-b86c5152b239",
+        "chatSessionId": "sess_110ba45c-e834-4eb1-908a-b9d116151f25",
+        "timestamp": 1797012164132
+      },
+      {
+        "executionId": "09200632-def7-4c5a-9ccd-b86c5152b239",
+        "chatSessionId": "sess_110ba45c-e834-4eb1-908a-b9d116151f25",
+        "timestamp": 1797012240279
+      }
+    ],
+    "2.2 Crear `src/ui/lib/format.ts`": [
+      {
+        "executionId": "09200632-def7-4c5a-9ccd-b86c5152b239",
+        "chatSessionId": "sess_110ba45c-e834-4eb1-908a-b9d116151f25",
+        "timestamp": 1797012164384
+      },
+      {
+        "executionId": "09200632-def7-4c5a-9ccd-b86c5152b239",
+        "chatSessionId": "sess_110ba45c-e834-4eb1-908a-b9d116151f25",
+        "timestamp": 1797012240631
+      }
+    ],
+    "2.3 Crear `src/ui/lib/buildingStyle.ts`": [
+      {
+        "executionId": "09200632-def7-4c5a-9ccd-b86c5152b239",
+        "chatSessionId": "sess_110ba45c-e834-4eb1-908a-b9d116151f25",
+        "timestamp": 1797012165085
+      },
+      {
+        "executionId": "09200632-def7-4c5a-9ccd-b86c5152b239",
+        "chatSessionId": "sess_110ba45c-e834-4eb1-908a-b9d116151f25",
+        "timestamp": 1797012240762
+      }
+    ],
+    "3.1 Crear `src/ui/state/viewerState.ts`": [
+      {
+        "executionId": "dc18a017-bfa6-4cd3-bd09-fa52ec9d5ce3",
+        "chatSessionId": "sess_d1240a8d-a0c6-4ba2-a84b-e53b94bea35d",
+        "timestamp": 1797012286112
+      },
+      {
+        "executionId": "dc18a017-bfa6-4cd3-bd09-fa52ec9d5ce3",
+        "chatSessionId": "sess_d1240a8d-a0c6-4ba2-a84b-e53b94bea35d",
+        "timestamp": 1797012358418
+      }
+    ],
+    "3. Implementar el estado del visor": [
+      {
+        "executionId": "dc18a017-bfa6-4cd3-bd09-fa52ec9d5ce3",
+        "chatSessionId": "sess_d1240a8d-a0c6-4ba2-a84b-e53b94bea35d",
+        "timestamp": 1797012358563
+      }
+    ],
+    "4.1 Crear PRNG, especificaciones y tipos de edificios": [
+      {
+        "executionId": "e82d6dc4-413f-4382-9060-b6fd7ee67bcf",
+        "chatSessionId": "sess_19aa42d1-6f2c-4e4b-acde-c62a43626517",
+        "timestamp": 1797012393830
+      },
+      {
+        "executionId": "e82d6dc4-413f-4382-9060-b6fd7ee67bcf",
+        "chatSessionId": "sess_19aa42d1-6f2c-4e4b-acde-c62a43626517",
+        "timestamp": 1797012566593
+      }
+    ],
+    "4.2 Implementar `generateBuildings` en `src/data/buildings/generateBuildings.ts`": [
+      {
+        "executionId": "e82d6dc4-413f-4382-9060-b6fd7ee67bcf",
+        "chatSessionId": "sess_19aa42d1-6f2c-4e4b-acde-c62a43626517",
+        "timestamp": 1797012566772
+      },
+      {
+        "executionId": "e82d6dc4-413f-4382-9060-b6fd7ee67bcf",
+        "chatSessionId": "sess_19aa42d1-6f2c-4e4b-acde-c62a43626517",
+        "timestamp": 1797012654023
+      }
+    ],
+    "4.3 Crear `scripts/generate-buildings.ts` y generar el archivo estático": [
+      {
+        "executionId": "e82d6dc4-413f-4382-9060-b6fd7ee67bcf",
+        "chatSessionId": "sess_19aa42d1-6f2c-4e4b-acde-c62a43626517",
+        "timestamp": 1797012654219
+      },
+      {
+        "executionId": "e82d6dc4-413f-4382-9060-b6fd7ee67bcf",
+        "chatSessionId": "sess_19aa42d1-6f2c-4e4b-acde-c62a43626517",
+        "timestamp": 1797012743687
+      }
+    ],
+    "4. Implementar el generador sintético de edificios": [
+      {
+        "executionId": "e82d6dc4-413f-4382-9060-b6fd7ee67bcf",
+        "chatSessionId": "sess_19aa42d1-6f2c-4e4b-acde-c62a43626517",
+        "timestamp": 1797012743823
+      }
+    ],
+    "5.1 Crear `src/data/simulated/types.ts`": [
+      {
+        "executionId": "e0ab31c9-baf3-47b5-ab59-f4499d156e60",
+        "chatSessionId": "sess_9cfc2404-9ce9-44bc-bcb7-e252893ff4de",
+        "timestamp": 1797012776767
+      },
+      {
+        "executionId": "e0ab31c9-baf3-47b5-ab59-f4499d156e60",
+        "chatSessionId": "sess_9cfc2404-9ce9-44bc-bcb7-e252893ff4de",
+        "timestamp": 1797012878008
+      }
+    ],
+    "5.2 Crear `src/data/simulated/fixtures.ts`": [
+      {
+        "executionId": "e0ab31c9-baf3-47b5-ab59-f4499d156e60",
+        "chatSessionId": "sess_9cfc2404-9ce9-44bc-bcb7-e252893ff4de",
+        "timestamp": 1797012878310
+      },
+      {
+        "executionId": "e0ab31c9-baf3-47b5-ab59-f4499d156e60",
+        "chatSessionId": "sess_9cfc2404-9ce9-44bc-bcb7-e252893ff4de",
+        "timestamp": 1797012949638
+      },
+      {
+        "executionId": "2ee4b7c8-769c-4901-ba66-2384275e9e03",
+        "chatSessionId": "sess_9cfc2404-9ce9-44bc-bcb7-e252893ff4de",
+        "timestamp": 1797013252606
+      },
+      {
+        "executionId": "2ee4b7c8-769c-4901-ba66-2384275e9e03",
+        "chatSessionId": "sess_9cfc2404-9ce9-44bc-bcb7-e252893ff4de",
+        "timestamp": 1797013389279
+      }
+    ],
+    "5.3 Implementar `createSimulatedDataSource` en `src/data/simulated/simulatedDataSource.ts`": [
+      {
+        "executionId": "e0ab31c9-baf3-47b5-ab59-f4499d156e60",
+        "chatSessionId": "sess_9cfc2404-9ce9-44bc-bcb7-e252893ff4de",
+        "timestamp": 1797012949403
+      },
+      {
+        "executionId": "e0ab31c9-baf3-47b5-ab59-f4499d156e60",
+        "chatSessionId": "sess_9cfc2404-9ce9-44bc-bcb7-e252893ff4de",
+        "timestamp": 1797013053836
+      }
+    ],
+    "5. Implementar los datos simulados": [
+      {
+        "executionId": "e0ab31c9-baf3-47b5-ab59-f4499d156e60",
+        "chatSessionId": "sess_9cfc2404-9ce9-44bc-bcb7-e252893ff4de",
+        "timestamp": 1797013054439
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "3b63699a-e8f0-4bff-ad80-ffed88bd4e24",
+        "chatSessionId": "sess_f23b1b41-98eb-439e-ab07-e929d6a1f001",
+        "timestamp": 1797013452627
+      },
+      {
+        "executionId": "3b63699a-e8f0-4bff-ad80-ffed88bd4e24",
+        "chatSessionId": "sess_f23b1b41-98eb-439e-ab07-e929d6a1f001",
+        "timestamp": 1797013981875
+      }
+    ],
+    "7.1 Crear `FloatingPanel` y `PanelErrorBoundary`": [
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014088732
+      },
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014230657
+      }
+    ],
+    "7.2 Crear `ViewerProvider` en `src/ui/state/ViewerProvider.tsx`": [
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014089140
+      },
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014230886
+      }
+    ],
+    "7.3 Implementar `TopBar`, `EmergencyIndicator` y `ViewSwitch`": [
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014235159
+      },
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014371145
+      }
+    ],
+    "7.4 Implementar `SimulationPanel`": [
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014235839
+      },
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014371844
+      }
+    ],
+    "7.5 Implementar `ComparisonCard`": [
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014236239
+      },
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014372493
+      }
+    ],
+    "7.6 Implementar `RightPanel` y las cuatro pestañas": [
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014384574
+      },
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014516063
+      }
+    ],
+    "7. Implementar el HUD en React": [
+      {
+        "executionId": "5754a324-3a55-4da9-a6a8-2efb5b5a6896",
+        "chatSessionId": "sess_af909306-28f5-4708-afe3-b265b0978e48",
+        "timestamp": 1797014516211
+      }
+    ],
+    "8.1 Implementar `MapCanvas` y `useMapLibre`": [
+      {
+        "executionId": "7311c2ad-d52b-4524-93cc-a06101647df5",
+        "chatSessionId": "sess_4ff293c5-73a9-46ab-ad5e-09d1afa74bda",
+        "timestamp": 1797016577993
+      },
+      {
+        "executionId": "7311c2ad-d52b-4524-93cc-a06101647df5",
+        "chatSessionId": "sess_4ff293c5-73a9-46ab-ad5e-09d1afa74bda",
+        "timestamp": 1797016726255
+      }
+    ],
+    "8.2 Implementar `useBuildingsLayer` y el tooltip de hospital": [
+      {
+        "executionId": "7311c2ad-d52b-4524-93cc-a06101647df5",
+        "chatSessionId": "sess_4ff293c5-73a9-46ab-ad5e-09d1afa74bda",
+        "timestamp": 1797016727384
+      },
+      {
+        "executionId": "7311c2ad-d52b-4524-93cc-a06101647df5",
+        "chatSessionId": "sess_4ff293c5-73a9-46ab-ad5e-09d1afa74bda",
+        "timestamp": 1797016814522
+      }
+    ],
+    "8. Implementar el mapa 3D": [
+      {
+        "executionId": "7311c2ad-d52b-4524-93cc-a06101647df5",
+        "chatSessionId": "sess_4ff293c5-73a9-46ab-ad5e-09d1afa74bda",
+        "timestamp": 1797016814670
+      }
+    ],
+    "9.1 Conectar todo en `App.tsx`": [
+      {
+        "executionId": "61e42925-473d-47b1-995c-fc586066e296",
+        "chatSessionId": "sess_9636419e-4697-4a6a-8e18-7bd462b48783",
+        "timestamp": 1797016847131
+      },
+      {
+        "executionId": "61e42925-473d-47b1-995c-fc586066e296",
+        "chatSessionId": "sess_9636419e-4697-4a6a-8e18-7bd462b48783",
+        "timestamp": 1797017259645
+      }
+    ],
+    "9. Integrar la aplicación": [
+      {
+        "executionId": "61e42925-473d-47b1-995c-fc586066e296",
+        "chatSessionId": "sess_9636419e-4697-4a6a-8e18-7bd462b48783",
+        "timestamp": 1797017260019
+      }
+    ],
+    "10. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a1f8d5ac-4810-44e5-bf57-e33a5fe70065",
+        "chatSessionId": "sess_acc34799-b9ab-4881-b53f-62cc1a8ccaa8",
+        "timestamp": 1797017447900
+      },
+      {
+        "executionId": "a1f8d5ac-4810-44e5-bf57-e33a5fe70065",
+        "chatSessionId": "sess_acc34799-b9ab-4881-b53f-62cc1a8ccaa8",
+        "timestamp": 1797017503041
+      }
+    ],
+    "11.1 Configurar la URL del worker con `setWorkerUrl`": [
+      {
+        "executionId": "6e6fee26-8c1d-4e6d-b59a-9e2a366a99e6",
+        "chatSessionId": "sess_acc34799-b9ab-4881-b53f-62cc1a8ccaa8",
+        "timestamp": 1797018023065
+      },
+      {
+        "executionId": "6e6fee26-8c1d-4e6d-b59a-9e2a366a99e6",
+        "chatSessionId": "sess_acc34799-b9ab-4881-b53f-62cc1a8ccaa8",
+        "timestamp": 1797018175814
+      }
+    ],
+    "11. Corregir la carga del worker de MapLibre": [
+      {
+        "executionId": "6e6fee26-8c1d-4e6d-b59a-9e2a366a99e6",
+        "chatSessionId": "sess_acc34799-b9ab-4881-b53f-62cc1a8ccaa8",
+        "timestamp": 1797018176100
+      }
+    ]
+  }
+}

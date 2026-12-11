@@ -18,5 +18,24 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'error',
+    },
+  },
+  {
+    files: ['src/data/**/*.{ts,tsx}', 'src/engine/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'react', message: 'La capa de datos/motor debe ser independiente de React.' },
+            { name: 'react-dom', message: 'La capa de datos/motor debe ser independiente de React.' },
+            { name: 'maplibre-gl', message: 'La capa de datos/motor debe ser independiente de MapLibre.' },
+          ],
+          patterns: ['react/*', 'react-dom/*', 'maplibre-gl/*'],
+        },
+      ],
+    },
   },
 ])
