@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useId, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Camera, CircleCheck, ImageOff, LoaderCircle, MapPin, Send, X } from 'lucide-react';
 import type { LngLat, RoadEdge } from '../../types/domain';
 import { createLazyDefaultAdapter, submitReportWithFallback, type TriajeCloudAdapter } from './awsTriajeAdapter';
@@ -56,10 +56,7 @@ export function CitizenReportForm({
   // Cálculo barato (decenas de aristas cercanas); no necesita memo.
   const affectedEdgeIds = getEdgesWithinRadius(position, edges, 25, usingMap ? [] : preset.edgeIds);
 
-  const suggestion = useMemo(
-    () => classifyLocally({ incidentType, description, locationLabel }),
-    [incidentType, description, locationLabel],
-  );
+  const suggestion = classifyLocally({ incidentType, description, locationLabel });
 
   const lastReport = lastReportId ? reports.find((r) => r.id === lastReportId) : undefined;
 

@@ -129,7 +129,7 @@ export function submitReportWithFallback(
   const report = store.createReport({ ...reportInput, suggestion: localSuggestion });
 
   const cloud = (async () => {
-    let configured = false;
+    let configured: boolean;
     try {
       configured = await withTimeout(adapter.isCloudConfigured(), timeoutMs);
     } catch {

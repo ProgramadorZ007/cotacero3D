@@ -17,7 +17,7 @@ function copyWithTextarea(text: string): boolean {
   document.body.appendChild(textarea);
   textarea.select();
   textarea.setSelectionRange(0, text.length);
-  let ok = false;
+  let ok: boolean;
   try {
     // execCommand está obsoleto, pero es el único respaldo sin HTTPS.
     ok = document.execCommand('copy');

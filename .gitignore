@@ -26,3 +26,6 @@ dist-ssr
 # Amplify Gen 2 (generados por ampx)
 .amplify/
 amplify_outputs*
+
+# Cache/artefactos de vitest
+.vitest/
