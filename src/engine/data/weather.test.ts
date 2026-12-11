@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseWeatherCache, weatherUrl } from './weather';
+import { parseWeatherCache, trimHourlyWindow, weatherUrl } from './weather';
 
 const cache = (hourly: Record<string, unknown>): unknown => ({ fetchedAt: 'x', response: { hourly } });
 
@@ -40,5 +40,34 @@ describe('weather', () => {
 
   it('rechaza entradas que no son objeto', () => {
     expect(parseWeatherCache(null).ok).toBe(false);
+  });
+});
+
+describe('trimHourlyWindow', () => {
+  const hourly = (n: number): Record<string, unknown> => ({
+    time: Array.from({ length: n }, (_, i) => `2025-03-${String(1 + Math.floor(i / 24)).padStart(2, '0')}T${String(i % 24).padStart(2, '0')}:00`),
+    precipitation: Array.from({ length: n }, (_, i) => i),
+    soil_moisture_0_to_1cm: Array.from({ length: n }, () => 0.3),
+  });
+  const timesOf = (r: unknown): string[] => (r as { hourly: { time: string[] } }).hourly.time;
+
+  it('devuelve 48 horas contiguas centradas en la hora actual', () => {
+    const r = trimHourlyWindow({ hourly: hourly(120) }, '2025-03-03T12:34:00.000Z');
+    const t = timesOf(r);
+    expect(t).toHaveLength(48);
+    expect(t[0]).toBe('2025-03-02T12:00');
+    expect(t[24]).toBe('2025-03-03T12:00');
+    expect(parseWeatherCache({ fetchedAt: 'x', response: r }).ok).toBe(true);
+  });
+
+  it('desplaza la ventana si la hora actual está en el borde de la serie', () => {
+    const t = timesOf(trimHourlyWindow({ hourly: hourly(120) }, '2025-03-01T02:00:00.000Z'));
+    expect(t).toHaveLength(48);
+    expect(t[0]).toBe('2025-03-01T00:00');
+  });
+
+  it('deja intacta una serie con menos de 48 horas', () => {
+    const response = { hourly: hourly(10) };
+    expect(trimHourlyWindow(response, '2025-03-01T02:00:00.000Z')).toBe(response);
   });
 });

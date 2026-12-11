@@ -15,6 +15,7 @@ describe('overpass', () => {
     expect(q).toContain('residential');
     expect(q).toContain('primary');
     expect(q).toContain('out geom;');
+    expect(q.startsWith('[out:json][timeout:60];')).toBe(true);
   });
 
   it('speedFromTags interpreta maxspeed, mph y usa la tabla por clase', () => {
@@ -61,5 +62,12 @@ describe('overpass', () => {
     const r = parseOverpass({ foo: 1 });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.error.kind).toBe('OVERPASS_PARSE');
+  });
+  it('incluye data.remark en el error cuando falta elements', () => {
+    const r = parseOverpass({ remark: 'runtime error: Query timed out' });
+    expect(r.ok).toBe(false);
+    if (!r.ok && r.error.kind === 'OVERPASS_PARSE') {
+      expect(r.error.reason).toContain('runtime error: Query timed out');
+    }
   });
 });

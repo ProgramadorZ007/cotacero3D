@@ -1,20 +1,36 @@
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildGrid, type Bbox } from '../src/engine/data/buildGrid';
 import { serializeDataset, DATASET_SCHEMA_VERSION } from '../src/engine/data/dataset';
 import { applyDepressions, type DepressionZone } from '../src/engine/data/depressions';
 import { linkEdgesToCells } from '../src/engine/data/linkEdges';
-import { buildOverpassQuery, parseOverpass } from '../src/engine/data/overpass';
+import {
+  buildOverpassQuery,
+  mergeOverpassResponses,
+  parseOverpass,
+  type ParsedOsm,
+} from '../src/engine/data/overpass';
 import type { EngineError } from '../src/engine/errors';
 import { buildRoadGraph } from '../src/engine/graph/buildRoadGraph';
-import { CHICLAYO_BBOX, OVERPASS_TIMEOUT_MS, OVERPASS_URL } from './config/chiclayo.config';
+import {
+  CHICLAYO_BBOX,
+  OVERPASS_TIMEOUT_MS,
+  OVERPASS_URLS,
+  OVERPASS_USER_AGENT,
+} from './config/chiclayo.config';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(SCRIPT_DIR, '..');
 
 export const DEFAULT_OUTPUT_PATH = path.join(PROJECT_ROOT, 'public', 'data', 'chiclayo-base.json');
 export const DEFAULT_DEPRESSIONS_PATH = path.join(SCRIPT_DIR, 'data', 'depresiones-chiclayo.json');
+
+/** Respuestas Overpass guardadas en disco; si todas existen se usan en lugar de la red. */
+export const DEFAULT_OVERPASS_FILES: readonly string[] = [
+  path.join(PROJECT_ROOT, 'data', 'overpass-vias.json'),
+  path.join(PROJECT_ROOT, 'data', 'overpass-edificios.json'),
+];
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
@@ -26,7 +42,10 @@ export interface RunOptions {
   /** Ruta del JSON con las zonas de depresión. */
   depressionsPath?: string;
   bbox?: Bbox;
-  overpassUrl?: string;
+  /** Archivos Overpass a leer y fusionar. Lista vacía: consulta la red. Por defecto, data/overpass-*.json. */
+  overpassFiles?: readonly string[];
+  /** Endpoints de Overpass en orden: el primero es el principal y el resto, respaldo. */
+  overpassUrls?: readonly string[];
   timeoutMs?: number;
   /** Reloj inyectable para `generatedAt`. */
   now?: () => Date;
@@ -114,7 +133,10 @@ async function queryOverpass(
   const request = (async (): Promise<unknown> => {
     const response = await doFetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': OVERPASS_USER_AGENT,
+      },
       body: `data=${encodeURIComponent(query)}`,
       signal: controller.signal,
     });
@@ -133,6 +155,52 @@ async function queryOverpass(
   }
 }
 
+async function fileExists(file: string): Promise<boolean> {
+  try {
+    await access(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Lee y fusiona respuestas Overpass guardadas en disco (vías, edificios, centros de salud). */
+async function readOsmFromFiles(files: readonly string[]): Promise<ParsedOsm> {
+  const responses: unknown[] = [];
+  for (const file of files) {
+    let text: string;
+    try {
+      text = await readFile(file, 'utf8');
+    } catch (e) {
+      throw new ScriptError(`No se pudo leer ${file}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+    try {
+      responses.push(JSON.parse(text) as unknown);
+    } catch {
+      throw new ScriptError(`${file} no es JSON válido`);
+    }
+  }
+  return unwrap(parseOverpass(mergeOverpassResponses(responses)));
+}
+/** Prueba cada endpoint en orden; pasa al siguiente si falla la consulta o la respuesta no es interpretable. */
+async function fetchOsm(
+  doFetch: FetchLike,
+  urls: readonly string[],
+  query: string,
+  timeoutMs: number,
+): Promise<ParsedOsm> {
+  const failures: string[] = [];
+  for (const url of urls) {
+    try {
+      const raw = await queryOverpass(doFetch, url, query, timeoutMs);
+      return unwrap(parseOverpass(raw));
+    } catch (e) {
+      failures.push(`${url}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  throw new ScriptError(`Todos los endpoints de Overpass fallaron (${failures.join(' | ')})`);
+}
+
 /**
  * Descarga y construye el Dataset_Base. Devuelve el código de salida (0 éxito, 1 fallo).
  * El archivo de salida solo se reemplaza (renombrado atómico) si todo el proceso tuvo éxito.
@@ -146,14 +214,16 @@ export async function run(options: RunOptions = {}): Promise<number> {
 
   try {
     const zones = await readZones(options.depressionsPath ?? DEFAULT_DEPRESSIONS_PATH);
-    const raw = await queryOverpass(
-      doFetch,
-      options.overpassUrl ?? OVERPASS_URL,
-      buildOverpassQuery(bbox),
-      options.timeoutMs ?? OVERPASS_TIMEOUT_MS,
-    );
-
-    const osm = unwrap(parseOverpass(raw));
+    const files = options.overpassFiles ?? DEFAULT_OVERPASS_FILES;
+    const useDisk = files.length > 0 && (await Promise.all(files.map(fileExists))).every(Boolean);
+    const osm = useDisk
+      ? await readOsmFromFiles(files)
+      : await fetchOsm(
+          doFetch,
+          options.overpassUrls ?? OVERPASS_URLS,
+          buildOverpassQuery(bbox),
+          options.timeoutMs ?? OVERPASS_TIMEOUT_MS,
+        );
     const roadGraph = unwrap(buildRoadGraph(osm.segments));
     const baseGrid = unwrap(buildGrid(bbox));
     const grid = unwrap(applyDepressions(baseGrid, zones));

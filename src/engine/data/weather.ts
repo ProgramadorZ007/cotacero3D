@@ -84,3 +84,30 @@ export function parseWeatherCache(json: unknown): Result<WeatherSeries, EngineEr
   }
   return ok({ times, precipitationMm, saturation });
 }
+
+/** Horas de la serie que consume la simulación. */
+export const WEATHER_WINDOW_HOURS = 48;
+
+/**
+ * Recorta `response.hourly` a una ventana contigua de `hours` horas alrededor de `nowIso`
+ * (mitad pasada, mitad pronóstico), desplazada si hace falta para no salirse de la serie.
+ * Las horas de Open-Meteo vienen en GMT con formato `YYYY-MM-DDTHH:00`.
+ * Si la serie no es interpretable o tiene menos de `hours` horas, devuelve la respuesta intacta
+ * para que `parseWeatherCache` informe el problema.
+ */
+export function trimHourlyWindow(response: unknown, nowIso: string, hours = WEATHER_WINDOW_HOURS): unknown {
+  if (!isRecord(response) || !isRecord(response['hourly'])) return response;
+  const hourly = response['hourly'];
+  const time = hourly['time'];
+  if (!Array.isArray(time) || time.length < hours) return response;
+  const nowHour = `${nowIso.slice(0, 13)}:00`;
+  let idx = (time as unknown[]).findIndex((t) => typeof t === 'string' && t >= nowHour);
+  if (idx < 0) idx = time.length - 1;
+  const start = Math.min(Math.max(idx - hours / 2, 0), time.length - hours);
+  const trimmed: Record<string, unknown> = {};
+  for (const key of Object.keys(hourly)) {
+    const series = hourly[key];
+    trimmed[key] = Array.isArray(series) ? (series as unknown[]).slice(start, start + hours) : series;
+  }
+  return { ...response, hourly: trimmed };
+}

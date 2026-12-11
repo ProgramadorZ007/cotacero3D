@@ -2,7 +2,12 @@ import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { LngLat } from '../src/types/domain';
-import { parseWeatherCache, weatherUrl } from '../src/engine/data/weather';
+import {
+  parseWeatherCache,
+  trimHourlyWindow,
+  WEATHER_WINDOW_HOURS,
+  weatherUrl,
+} from '../src/engine/data/weather';
 import type { Bbox } from '../src/engine/data/buildGrid';
 import { CHICLAYO_BBOX } from './config/chiclayo.config';
 
@@ -52,8 +57,9 @@ export async function run(options: RunOptions): Promise<number> {
       logError(`Open-Meteo respondió con HTTP ${res.status}. Se conserva la caché previa.`);
       return 1;
     }
-    const response: unknown = await res.json();
-    const cache = { fetchedAt: now().toISOString(), response };
+    const fetchedAt = now().toISOString();
+    const response = trimHourlyWindow((await res.json()) as unknown, fetchedAt);
+    const cache = { fetchedAt, response };
 
     const parsed = parseWeatherCache(cache);
     if (!parsed.ok) {
@@ -64,6 +70,12 @@ export async function run(options: RunOptions): Promise<number> {
       return 1;
     }
 
+    if (parsed.value.times.length !== WEATHER_WINDOW_HOURS) {
+      logError(
+        `La serie horaria tiene ${parsed.value.times.length} horas y se requieren ${WEATHER_WINDOW_HOURS}. Se conserva la caché previa.`,
+      );
+      return 1;
+    }
     await mkdir(path.dirname(outputPath), { recursive: true });
     try {
       await writeFile(tmpPath, JSON.stringify(cache, null, 2) + '\n', 'utf8');

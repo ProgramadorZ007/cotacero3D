@@ -1,1 +1,7 @@
-[]
+[
+  { "name": "Eje Av. Elvira García y García", "center": [-79.8570, -6.7736], "radiusM": 500, "maxFactor": 0.85 },
+  { "name": "Entorno Hospital Regional Docente Las Mercedes", "center": [-79.84307, -6.77248], "radiusM": 350, "maxFactor": 0.90 },
+  { "name": "Paseo Las Musas / Av. Santa Victoria", "center": [-79.8402, -6.7790], "radiusM": 300, "maxFactor": 0.95 },
+  { "name": "Cruce Av. Bolognesi con Av. Sáenz Peña", "center": [-79.8362, -6.7742], "radiusM": 300, "maxFactor": 0.80 },
+  { "name": "Sector oeste Av. Leguía", "center": [-79.8585, -6.7645], "radiusM": 400, "maxFactor": 0.70 }
+]

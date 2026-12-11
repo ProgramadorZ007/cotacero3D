@@ -14,5 +14,11 @@ export const CHICLAYO_BBOX: Bbox = {
 /** Tiempo límite de la consulta a Overpass, en milisegundos. */
 export const OVERPASS_TIMEOUT_MS = 60_000;
 
-/** Endpoint público de Overpass (sin token). */
-export const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
+/** Endpoints públicos de Overpass (sin token), en orden de preferencia: principal y respaldo. */
+export const OVERPASS_URLS: readonly string[] = [
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass-api.de/api/interpreter',
+];
+
+/** User-Agent enviado a Overpass. */
+export const OVERPASS_USER_AGENT = 'CotaCeroChiclayo/1.0';

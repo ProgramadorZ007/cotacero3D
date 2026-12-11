@@ -187,7 +187,9 @@ function isHealth(tags: Tags): boolean {
  */
 export function parseOverpass(json: unknown): Result<ParsedOsm, EngineError> {
   if (!isRecord(json) || !Array.isArray(json['elements'])) {
-    return err({ kind: 'OVERPASS_PARSE', reason: 'Falta el arreglo "elements"' });
+    const remark = isRecord(json) && typeof json['remark'] === 'string' ? json['remark'] : undefined;
+    const reason = remark !== undefined ? `Falta el arreglo "elements": ${remark}` : 'Falta el arreglo "elements"';
+    return err({ kind: 'OVERPASS_PARSE', reason });
   }
   const parsed: ParsedOsm = { segments: [], buildings: [], healthFacilities: [] };
 
@@ -254,4 +256,55 @@ export function parseOverpass(json: unknown): Result<ParsedOsm, EngineError> {
   }
 
   return ok(parsed);
+}
+
+function elementsOf(response: unknown): unknown[] {
+  return isRecord(response) && Array.isArray(response['elements'])
+    ? (response['elements'] as unknown[])
+    : [];
+}
+
+/**
+ * Fusiona varias respuestas Overpass en una sola, sin duplicar elementos (`type` + `id`; gana la
+ * primera aparición). Los ways que traen `nodes` en lugar de `geometry` (salida `out body; >;`)
+ * reciben su geometría desde los nodos de la fusión; si falta algún nodo, el way se descarta.
+ * El resultado es compatible con `parseOverpass`.
+ */
+export function mergeOverpassResponses(responses: readonly unknown[]): { elements: unknown[] } {
+  const seen = new Set<string>();
+  const merged: Record<string, unknown>[] = [];
+  const nodePos = new Map<number, { lat: number; lon: number }>();
+  for (const response of responses) {
+    for (const el of elementsOf(response)) {
+      if (!isRecord(el)) continue;
+      const key = `${String(el['type'])}:${String(el['id'])}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      merged.push(el);
+      const { id, lat, lon } = el;
+      if (el['type'] === 'node' && typeof id === 'number' && typeof lat === 'number' && typeof lon === 'number') {
+        nodePos.set(id, { lat, lon });
+      }
+    }
+  }
+  const elements: unknown[] = [];
+  for (const el of merged) {
+    const refs = el['nodes'];
+    if (el['type'] !== 'way' || el['geometry'] !== undefined || !Array.isArray(refs)) {
+      elements.push(el);
+      continue;
+    }
+    const geometry: { lat: number; lon: number }[] = [];
+    let complete = true;
+    for (const ref of refs as unknown[]) {
+      const p = typeof ref === 'number' ? nodePos.get(ref) : undefined;
+      if (p === undefined) {
+        complete = false;
+        break;
+      }
+      geometry.push(p);
+    }
+    if (complete) elements.push({ ...el, geometry });
+  }
+  return { elements };
 }

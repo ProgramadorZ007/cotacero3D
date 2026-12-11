@@ -36,13 +36,18 @@ const OVERPASS_MINIMAL = {
   ],
 };
 
+const WEATHER_HOURS = 120;
 const WEATHER_RESPONSE = {
   hourly: {
-    time: ['2025-03-01T00:00', '2025-03-01T01:00'],
-    precipitation: [0, 1.5],
-    soil_moisture_0_to_1cm: [0.2, 0.3],
+    time: Array.from({ length: WEATHER_HOURS }, (_, i) => {
+      const d = new Date(Date.UTC(2025, 1, 27, i));
+      return `${d.toISOString().slice(0, 13)}:00`;
+    }),
+    precipitation: Array.from({ length: WEATHER_HOURS }, (_, i) => (i % 5) * 0.5),
+    soil_moisture_0_to_1cm: Array.from({ length: WEATHER_HOURS }, () => 0.3),
   },
 };
+
 
 const json = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -80,7 +85,13 @@ async function expectPreviousKept(): Promise<void> {
 }
 
 describe('fetch-chiclayo (integración)', () => {
-  const base = { bbox: CHICLAYO_BBOX, timeoutMs: 5_000, now: FIXED_NOW, logError };
+  const base = {
+    bbox: CHICLAYO_BBOX,
+    timeoutMs: 5_000,
+    now: FIXED_NOW,
+    logError,
+    overpassFiles: [] as string[],
+  };
 
   it('éxito: escribe el dataset válido y no deja .tmp', async () => {
     const code = await runChiclayo({
@@ -95,6 +106,62 @@ describe('fetch-chiclayo (integración)', () => {
     expect(errors).toEqual([]);
   });
 
+  it('usa el endpoint principal con User-Agent y cae al respaldo si falla', async () => {
+    const calls: { url: string; userAgent: string | undefined }[] = [];
+    const fetchImpl: FetchFn = (input, init) => {
+      const headers = new Headers(init?.headers);
+      calls.push({ url: String(input), userAgent: headers.get('User-Agent') ?? undefined });
+      return calls.length === 1
+        ? Promise.resolve(json({ remark: 'runtime error' }))
+        : Promise.resolve(json(OVERPASS_MINIMAL));
+    };
+    const code = await runChiclayo({ ...base, outputPath, fetch: fetchImpl });
+    expect(code).toBe(0);
+    expect(calls.map((c) => c.url)).toEqual([
+      'https://overpass.kumi.systems/api/interpreter',
+      'https://overpass-api.de/api/interpreter',
+    ]);
+    expect(calls.every((c) => c.userAgent === 'CotaCeroChiclayo/1.0')).toBe(true);
+  });
+
+  it('lee y fusiona archivos Overpass de disco (ways con nodes) sin usar la red', async () => {
+    const node = (id: number, lat: number, lon: number): object => ({ type: 'node', id, lat, lon });
+    const vias = {
+      elements: [
+        node(1, -6.77, -79.85),
+        node(2, -6.77, -79.84),
+        node(3, -6.76, -79.84),
+        { type: 'way', id: 10, nodes: [1, 2], tags: { highway: 'residential' } },
+        { type: 'way', id: 11, nodes: [2, 3], tags: { highway: 'primary' } },
+      ],
+    };
+    const edificios = {
+      elements: [
+        node(2, -6.77, -79.84),
+        node(4, -6.768, -79.848),
+        node(5, -6.768, -79.846),
+        node(6, -6.766, -79.847),
+        { type: 'way', id: 20, nodes: [4, 5, 6, 4], tags: { building: 'yes', 'building:levels': '2' } },
+      ],
+    };
+    const viasFile = path.join(dir, 'overpass-vias.json');
+    const edificiosFile = path.join(dir, 'overpass-edificios.json');
+    await writeFile(viasFile, JSON.stringify(vias), 'utf8');
+    await writeFile(edificiosFile, JSON.stringify(edificios), 'utf8');
+    const code = await runChiclayo({
+      ...base,
+      outputPath,
+      overpassFiles: [viasFile, edificiosFile],
+      fetch: () => Promise.reject(new Error('no debe usar la red')),
+    });
+    expect(code).toBe(0);
+    const out = JSON.parse(await readFile(outputPath, 'utf8')) as {
+      graph: { edges: unknown[] };
+      buildings: unknown[];
+    };
+    expect(out.graph.edges.length).toBe(4);
+    expect(out.buildings.length).toBe(1);
+  });
   const invalidResponses: Record<string, FetchFn> = {
     ...failures,
     'respuesta no JSON': () => Promise.resolve(new Response('<html>no json</html>', { status: 200 })),
@@ -123,7 +190,12 @@ describe('fetch-weather (integración)', () => {
     });
     expect(code).toBe(0);
     const parsed: unknown = JSON.parse(await readFile(outputPath, 'utf8'));
-    expect(parsed).toEqual({ fetchedAt: '2025-03-01T12:00:00.000Z', response: WEATHER_RESPONSE });
+    const { fetchedAt, response } = parsed as { fetchedAt: string; response: { hourly: { time: string[]; precipitation: number[]; soil_moisture_0_to_1cm: number[] } } };
+    expect(fetchedAt).toBe('2025-03-01T12:00:00.000Z');
+    expect(response.hourly.time).toHaveLength(48);
+    expect(response.hourly.precipitation).toHaveLength(48);
+    expect(response.hourly.soil_moisture_0_to_1cm).toHaveLength(48);
+    expect(response.hourly.time[24]).toBe('2025-03-01T12:00');
     expect(await readdir(path.dirname(outputPath))).toEqual(['salida.json']);
     expect(errors).toEqual([]);
   });
