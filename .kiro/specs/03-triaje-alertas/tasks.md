@@ -1,0 +1,36 @@
+# Tareas — 03 Triaje y Alertas
+
+- [x] 1. Tipos y datos base
+  - [x] 1.1 `src/features/triaje/types.ts` sobre `domain.ts` (R0.1)
+  - [x] 1.2 `chiclayoLocations.ts` y `demoData.ts` con 4 reportes (R3.1)
+- [x] 2. Geometría
+  - [x] 2.1 `geo.ts` Haversine y distancia punto-segmento (R2.1)
+  - [x] 2.2 `edgeMatcher.ts` + pruebas (R2, R10.2)
+- [x] 3. Imagen
+  - [x] 3.1 `imageUtils.ts` validación MIME, compresión 1024 px / 0.72, errores tipados (R1)
+- [x] 4. Store local-first
+  - [x] 4.1 `triajeStore.ts` acciones, persistencia versionada, manejo de cuota, `useTriajeStore` (R3)
+  - [x] 4.2 `triajeStore.test.ts` (R10.1)
+- [x] 5. Clasificación y adaptador
+  - [x] 5.1 `localClassifier.ts` + pruebas (R4.2, R4.3)
+  - [x] 5.2 `awsTriajeAdapter.ts` interfaz, adaptador local, timeout, orquestación (R4.1, R4.4)
+  - [x] 5.3 `amplifyCloudAdapter.ts` implementación Amplify con carga diferida (R4.4)
+  - [x] 5.4 `awsTriajeAdapter.test.ts` (R10.4)
+- [x] 6. Backend Amplify Gen 2 (archivos escritos, sin desplegar)
+  - [x] 6.1 `amplify/auth/resource.ts` (R5.1)
+  - [x] 6.2 `amplify/storage/resource.ts` (R5.2)
+  - [x] 6.3 `amplify/data/resource.ts` con guest solo create/read (R5.3)
+  - [x] 6.4 `amplify/functions/clasificar-foto/` handler, resource, triage + pruebas (R5.4)
+  - [x] 6.5 `amplify/backend.ts` stream, IAM DynamoDB y Bedrock
+- [x] 7. UI M4
+  - [x] 7.1 `CitizenReportForm.tsx` (R6)
+  - [x] 7.2 `OperatorTriageQueue.tsx` (R7)
+- [x] 8. M5
+  - [x] 8.1 `alertTemplates.ts` + pruebas (R8, R10.3)
+  - [x] 8.2 `shareUtils.ts` y `AlertDispatcher.tsx` (R9)
+- [ ] 9. Verificación (bloqueada: Node.js no está instalado en el equipo)
+  - [ ] 9.1 Instalar Node.js LTS, `npm install` y paquetes Amplify/AWS SDK
+  - [ ] 9.2 `npx tsc -b` y `npx tsc -p amplify` sin errores
+  - [ ] 9.3 `npx vitest run` en verde
+  - [ ] 9.4 Conectar Tailwind (`@tailwindcss/vite` + `@import "tailwindcss"`) en la rama de UI
+  - [ ] 9.5 `npx ampx sandbox` (solo con confirmación explícita del usuario)

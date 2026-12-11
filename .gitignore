@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Amplify Gen 2 (generados por ampx)
+.amplify/
+amplify_outputs*
