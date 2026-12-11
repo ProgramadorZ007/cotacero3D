@@ -34,11 +34,11 @@
   - [x] 9.3 `npx vitest run` en verde
   - [x] 9.4 Conectar Tailwind (`@tailwindcss/vite` + `@import "tailwindcss"`) en la rama de UI
   - [ ] 9.5 `npx ampx sandbox` (solo con confirmación explícita del usuario)
-- [ ] 10. Integrar M4 y M5 en el visor (spec 02)
+- [x] 10. Integrar M4 y M5 en el visor (spec 02)
   - [x] 10.1 Conectar triaje y alertas al HUD
     - Vista Ciudadano: `CitizenReportForm` en la pestaña Incidentes
     - Vista Operador: `OperatorTriageQueue` en Incidentes y `AlertDispatcher` en Alertas
     - Usar el `RoadEdge[]` de los datos simulados y respetar el estilo táctico oscuro
     - Excepción explícita a R0.1 aprobada por el usuario: se permite tocar `App.tsx` y las pestañas del HUD
     - `tsc -b`, `tsc -p amplify`, lint, pruebas y build en verde
-  - [-] 10.2 Commit en `integracion-triaje` y merge local a `main` (sin push)
+  - [x] 10.2 Commit en `integracion-triaje` y merge local a `main` (sin push)
