@@ -7,17 +7,18 @@ import {
   useState,
   type Dispatch,
   type ReactNode,
-} from 'react';
+} from "react";
+import type { EdgeId } from "../../types/domain";
 import type {
   SimulationDataSource,
   SimulationSnapshot,
-} from '../../data/simulated/types';
+} from "../../data/simulated/types";
 import {
   initialViewerState,
   viewerReducer,
   type ViewerAction,
   type ViewerState,
-} from './viewerState';
+} from "./viewerState";
 
 export interface ViewerContextValue {
   state: ViewerState;
@@ -28,6 +29,9 @@ export interface ViewerContextValue {
   /** Aviso de fallo al cargar los edificios (Req. 7.7). */
   buildingsError: boolean;
   setBuildingsError: (value: boolean) => void;
+  /** Tramos bloqueados por reportes ciudadanos confirmados en Nivel 3 (módulo de triaje). */
+  reportBlockedEdgeIds: readonly EdgeId[];
+  setReportBlockedEdgeIds: (ids: readonly EdgeId[]) => void;
 }
 
 const ViewerContext = createContext<ViewerContextValue | null>(null);
@@ -42,6 +46,9 @@ export function ViewerProvider({ dataSource, children }: ViewerProviderProps) {
   const [state, dispatch] = useReducer(viewerReducer, initialViewerState);
   const [basemapError, setBasemapError] = useState(false);
   const [buildingsError, setBuildingsError] = useState(false);
+  const [reportBlockedEdgeIds, setReportBlockedEdgeIds] = useState<
+    readonly EdgeId[]
+  >([]);
 
   const snapshot = useMemo(
     () => dataSource.getSnapshot(state.scenario, state.hour, state.k),
@@ -56,25 +63,31 @@ export function ViewerProvider({ dataSource, children }: ViewerProviderProps) {
       setBasemapError,
       buildingsError,
       setBuildingsError,
+      reportBlockedEdgeIds,
+      setReportBlockedEdgeIds,
     }),
-    [state, basemapError, buildingsError],
+    [state, basemapError, buildingsError, reportBlockedEdgeIds],
   );
 
   return (
     <ViewerContext.Provider value={value}>
-      <SnapshotContext.Provider value={snapshot}>{children}</SnapshotContext.Provider>
+      <SnapshotContext.Provider value={snapshot}>
+        {children}
+      </SnapshotContext.Provider>
     </ViewerContext.Provider>
   );
 }
 
 export function useViewer(): ViewerContextValue {
   const ctx = useContext(ViewerContext);
-  if (ctx === null) throw new Error('useViewer debe usarse dentro de <ViewerProvider>');
+  if (ctx === null)
+    throw new Error("useViewer debe usarse dentro de <ViewerProvider>");
   return ctx;
 }
 
 export function useSnapshot(): SimulationSnapshot {
   const ctx = useContext(SnapshotContext);
-  if (ctx === null) throw new Error('useSnapshot debe usarse dentro de <ViewerProvider>');
+  if (ctx === null)
+    throw new Error("useSnapshot debe usarse dentro de <ViewerProvider>");
   return ctx;
 }

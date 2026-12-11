@@ -6,6 +6,7 @@ import { visibleTabs } from "../state/viewerState";
 import { useSnapshot, useViewer } from "../state/ViewerProvider";
 import { ComparisonCard } from "./ComparisonCard";
 import { FloatingPanel } from "./FloatingPanel";
+import { PanelErrorBoundary } from "./PanelErrorBoundary";
 import { AlertsTab } from "./tabs/AlertsTab";
 import { IncidentsTab } from "./tabs/IncidentsTab";
 import { PumpsTab } from "./tabs/PumpsTab";
@@ -106,9 +107,19 @@ export function RightPanel() {
         role="tabpanel"
         id={panelDomId}
         aria-labelledby={tabDomId(state.tab)}
-        className="max-h-64 min-h-0 overflow-y-auto overscroll-contain"
+        className={twMerge(
+          "min-h-0 overflow-y-auto overscroll-contain",
+          state.tab === "incidentes" || state.tab === "alertas"
+            ? "max-h-[min(34rem,60vh)]"
+            : "max-h-64",
+        )}
       >
-        {active.content()}
+        <PanelErrorBoundary
+          key={`${state.view}-${state.tab}`}
+          name={active.label}
+        >
+          {active.content()}
+        </PanelErrorBoundary>
       </div>
 
       <div className="flex min-h-0 flex-col gap-2 overflow-y-auto overscroll-contain">
