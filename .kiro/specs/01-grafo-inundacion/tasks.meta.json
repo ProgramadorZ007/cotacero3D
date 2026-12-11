@@ -1,0 +1,319 @@
+{
+  "pbtResults": {
+    "2.2 Escribir prueba de propiedad para unicidad de nodos": {
+      "status": "passed",
+      "lastRunTimestamp": 1797011858173
+    },
+    "2.3 Escribir prueba de propiedad para longitud, ids y velocidad": {
+      "status": "passed",
+      "lastRunTimestamp": 1797012290678
+    }
+  },
+  "executionHistory": {
+    "1. Preparar la base del proyecto y el motor": [
+      {
+        "executionId": "971d820b-7c20-4548-9466-eb7a78581475",
+        "chatSessionId": "sess_6fed7649-dbe2-4a06-a62a-2492f60c9d78",
+        "timestamp": 1797010583368
+      },
+      {
+        "executionId": "971d820b-7c20-4548-9466-eb7a78581475",
+        "chatSessionId": "sess_6fed7649-dbe2-4a06-a62a-2492f60c9d78",
+        "timestamp": 1797010945632
+      }
+    ],
+    "1.1 Configurar dependencias, scripts y estructura": [
+      {
+        "executionId": "c6a8a3df-c334-48ca-a65a-6020a711beef",
+        "chatSessionId": "sess_9f6e800c-4aee-4a1c-b8a6-3dbcc2215f91",
+        "timestamp": 1797010997813
+      },
+      {
+        "executionId": "c6a8a3df-c334-48ca-a65a-6020a711beef",
+        "chatSessionId": "sess_9f6e800c-4aee-4a1c-b8a6-3dbcc2215f91",
+        "timestamp": 1797011050050
+      }
+    ],
+    "1.2 Crear los tipos comunes y ampliar el dominio": [
+      {
+        "executionId": "c6a8a3df-c334-48ca-a65a-6020a711beef",
+        "chatSessionId": "sess_9f6e800c-4aee-4a1c-b8a6-3dbcc2215f91",
+        "timestamp": 1797011061665
+      }
+    ],
+    "1.3 Agregar la regla de pureza del motor": [
+      {
+        "executionId": "c6a8a3df-c334-48ca-a65a-6020a711beef",
+        "chatSessionId": "sess_9f6e800c-4aee-4a1c-b8a6-3dbcc2215f91",
+        "timestamp": 1797011066472
+      }
+    ],
+    "2.1 Implementar `buildRoadGraph`": [
+      {
+        "executionId": "fe68478d-9e7c-4a67-b7cb-ecfb746f3417",
+        "chatSessionId": "sess_0a2f7b67-f20d-40ac-9b55-7e33c57d08c4",
+        "timestamp": 1797011195440
+      },
+      {
+        "executionId": "fe68478d-9e7c-4a67-b7cb-ecfb746f3417",
+        "chatSessionId": "sess_0a2f7b67-f20d-40ac-9b55-7e33c57d08c4",
+        "timestamp": 1797011339065
+      }
+    ],
+    "2.6 Implementar las consultas del grafo": [
+      {
+        "executionId": "fe68478d-9e7c-4a67-b7cb-ecfb746f3417",
+        "chatSessionId": "sess_0a2f7b67-f20d-40ac-9b55-7e33c57d08c4",
+        "timestamp": 1797011345601
+      },
+      {
+        "executionId": "fe68478d-9e7c-4a67-b7cb-ecfb746f3417",
+        "chatSessionId": "sess_0a2f7b67-f20d-40ac-9b55-7e33c57d08c4",
+        "timestamp": 1797011453996
+      }
+    ],
+    "2.2 Escribir prueba de propiedad para unicidad de nodos": [
+      {
+        "executionId": "529d4a40-f468-410f-9429-18a3dd9f90e7",
+        "chatSessionId": "sess_78547cc5-1a50-42e5-854b-c72a03823b81",
+        "timestamp": 1797011505907
+      },
+      {
+        "executionId": "b0bbf607-78ea-4d0a-afde-74896fe0f6f9",
+        "chatSessionId": "sess_756cf26d-b7dc-4d7b-8e34-172d17d75d44",
+        "timestamp": 1797011728138
+      },
+      {
+        "executionId": "b0bbf607-78ea-4d0a-afde-74896fe0f6f9",
+        "chatSessionId": "sess_756cf26d-b7dc-4d7b-8e34-172d17d75d44",
+        "timestamp": 1797011939517
+      }
+    ],
+    "2. Implementar el grafo vial": [
+      {
+        "executionId": "b0bbf607-78ea-4d0a-afde-74896fe0f6f9",
+        "chatSessionId": "sess_756cf26d-b7dc-4d7b-8e34-172d17d75d44",
+        "timestamp": 1797011942490
+      }
+    ],
+    "2.3 Escribir prueba de propiedad para longitud, ids y velocidad": [
+      {
+        "executionId": "601d3237-b185-45e1-91d0-a80f1cd3e3aa",
+        "chatSessionId": "sess_853e895a-5155-451c-b66a-66366684d0fa",
+        "timestamp": 1797012017061
+      },
+      {
+        "executionId": "601d3237-b185-45e1-91d0-a80f1cd3e3aa",
+        "chatSessionId": "sess_853e895a-5155-451c-b66a-66366684d0fa",
+        "timestamp": 1797012308225
+      }
+    ],
+    "3. Checkpoint: grafo vial": [
+      {
+        "executionId": "04dbf0b0-a0cc-4390-b094-d1128e625148",
+        "chatSessionId": "sess_8dd275cf-be44-4d96-8417-742ca3a53a6f",
+        "timestamp": 1797012359425
+      },
+      {
+        "executionId": "04dbf0b0-a0cc-4390-b094-d1128e625148",
+        "chatSessionId": "sess_8dd275cf-be44-4d96-8417-742ca3a53a6f",
+        "timestamp": 1797012404801
+      }
+    ],
+    "4. Implementar grilla, depresiones y vinculación": [
+      {
+        "executionId": "6e624567-66fe-471b-a541-a5201cf1c448",
+        "chatSessionId": "sess_fad427f1-56a0-4df3-ac24-22d4b1b09d5d",
+        "timestamp": 1797012458488
+      },
+      {
+        "executionId": "6e624567-66fe-471b-a541-a5201cf1c448",
+        "chatSessionId": "sess_fad427f1-56a0-4df3-ac24-22d4b1b09d5d",
+        "timestamp": 1797012575960
+      }
+    ],
+    "4.1 Implementar `buildGrid`, `cellIdAt` y `locateCell`": [
+      {
+        "executionId": "bab47813-9e9a-4a32-bc34-9607b27c02e0",
+        "chatSessionId": "sess_fad427f1-56a0-4df3-ac24-22d4b1b09d5d",
+        "timestamp": 1797012702327
+      }
+    ],
+    "4.3 Implementar `applyDepressions`": [
+      {
+        "executionId": "bab47813-9e9a-4a32-bc34-9607b27c02e0",
+        "chatSessionId": "sess_fad427f1-56a0-4df3-ac24-22d4b1b09d5d",
+        "timestamp": 1797012706588
+      }
+    ],
+    "4.6 Implementar `edgeMidpoint` y `linkEdgesToCells`": [
+      {
+        "executionId": "bab47813-9e9a-4a32-bc34-9607b27c02e0",
+        "chatSessionId": "sess_fad427f1-56a0-4df3-ac24-22d4b1b09d5d",
+        "timestamp": 1797012708603
+      }
+    ],
+    "5.1 Implementar `data/overpass.ts`": [
+      {
+        "executionId": "9f63a59a-4991-4108-ad7a-c6383a254b3f",
+        "chatSessionId": "sess_3af09ff6-f693-4926-b684-444aca143063",
+        "timestamp": 1797012746753
+      },
+      {
+        "executionId": "9f63a59a-4991-4108-ad7a-c6383a254b3f",
+        "chatSessionId": "sess_3af09ff6-f693-4926-b684-444aca143063",
+        "timestamp": 1797012888796
+      }
+    ],
+    "5. Implementar el parseo de Overpass": [
+      {
+        "executionId": "9f63a59a-4991-4108-ad7a-c6383a254b3f",
+        "chatSessionId": "sess_3af09ff6-f693-4926-b684-444aca143063",
+        "timestamp": 1797012889475
+      }
+    ],
+    "6.1 Implementar `data/dataset.ts`": [
+      {
+        "executionId": "eb2c640d-25bd-4981-bf04-5a93fc77466e",
+        "chatSessionId": "sess_8168c3e4-062b-4034-b17e-147fbcbc9989",
+        "timestamp": 1797013010656
+      },
+      {
+        "executionId": "eb2c640d-25bd-4981-bf04-5a93fc77466e",
+        "chatSessionId": "sess_8168c3e4-062b-4034-b17e-147fbcbc9989",
+        "timestamp": 1797013183038
+      }
+    ],
+    "6.5 Implementar `data/weather.ts`": [
+      {
+        "executionId": "eb2c640d-25bd-4981-bf04-5a93fc77466e",
+        "chatSessionId": "sess_8168c3e4-062b-4034-b17e-147fbcbc9989",
+        "timestamp": 1797013016986
+      },
+      {
+        "executionId": "eb2c640d-25bd-4981-bf04-5a93fc77466e",
+        "chatSessionId": "sess_8168c3e4-062b-4034-b17e-147fbcbc9989",
+        "timestamp": 1797013185134
+      }
+    ],
+    "6. Implementar dataset y caché de clima": [
+      {
+        "executionId": "eb2c640d-25bd-4981-bf04-5a93fc77466e",
+        "chatSessionId": "sess_8168c3e4-062b-4034-b17e-147fbcbc9989",
+        "timestamp": 1797013187814
+      }
+    ],
+    "7. Checkpoint: capa de datos": [
+      {
+        "executionId": "81237276-f69b-44cc-a65c-a3a2f7dc0f8a",
+        "chatSessionId": "sess_eb45bde3-eb3e-4a6e-92a7-8a8147b19be9",
+        "timestamp": 1797013287522
+      },
+      {
+        "executionId": "81237276-f69b-44cc-a65c-a3a2f7dc0f8a",
+        "chatSessionId": "sess_eb45bde3-eb3e-4a6e-92a7-8a8147b19be9",
+        "timestamp": 1797013338278
+      }
+    ],
+    "8. Implementar el motor de inundación": [
+      {
+        "executionId": "278f4a49-7219-47d4-91f0-60669cf549b0",
+        "chatSessionId": "sess_44b83210-2b79-4f87-ae1f-db4df408b2e0",
+        "timestamp": 1797013417762
+      },
+      {
+        "executionId": "278f4a49-7219-47d4-91f0-60669cf549b0",
+        "chatSessionId": "sess_44b83210-2b79-4f87-ae1f-db4df408b2e0",
+        "timestamp": 1797013526230
+      }
+    ],
+    "8.1 Implementar `levels.ts`": [
+      {
+        "executionId": "2d4473c8-95e2-4587-b47c-e4cba7dacb63",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797013719458
+      }
+    ],
+    "8.3 Implementar `simulateFlood` en `floodEngine.ts`": [
+      {
+        "executionId": "2d4473c8-95e2-4587-b47c-e4cba7dacb63",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797013720546
+      }
+    ],
+    "8.8 Implementar `applyFloodToGraph`": [
+      {
+        "executionId": "2d4473c8-95e2-4587-b47c-e4cba7dacb63",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797013721490
+      }
+    ],
+    "9.1 Implementar `scripts/fetch-chiclayo.ts` y su configuración": [
+      {
+        "executionId": "78ac044d-845c-46d7-b2eb-b073ef728959",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797013762822
+      },
+      {
+        "executionId": "78ac044d-845c-46d7-b2eb-b073ef728959",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797013984930
+      }
+    ],
+    "9.2 Implementar `scripts/fetch-weather.ts`": [
+      {
+        "executionId": "78ac044d-845c-46d7-b2eb-b073ef728959",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797013770012
+      },
+      {
+        "executionId": "78ac044d-845c-46d7-b2eb-b073ef728959",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797013988931
+      }
+    ],
+    "9.4 Exponer la API pública del motor": [
+      {
+        "executionId": "78ac044d-845c-46d7-b2eb-b073ef728959",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797013774001
+      },
+      {
+        "executionId": "c14a2970-45cd-4f29-a2d9-11ae7c463bcc",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797016803203
+      }
+    ],
+    "9.3 Escribir pruebas de integración de los scripts": [
+      {
+        "executionId": "c14a2970-45cd-4f29-a2d9-11ae7c463bcc",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797016814335
+      },
+      {
+        "executionId": "c14a2970-45cd-4f29-a2d9-11ae7c463bcc",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797016977726
+      }
+    ],
+    "9. Implementar los scripts de descarga e integrar": [
+      {
+        "executionId": "c14a2970-45cd-4f29-a2d9-11ae7c463bcc",
+        "chatSessionId": "sess_3ce708b1-c1db-4033-aea7-adf21dc6c157",
+        "timestamp": 1797016984045
+      }
+    ],
+    "10. Checkpoint final": [
+      {
+        "executionId": "f0007817-ad21-46c7-bb0d-d842eb5c7e1f",
+        "chatSessionId": "sess_ab4dc680-8926-4d1f-94da-71d466320b3b",
+        "timestamp": 1797017116734
+      },
+      {
+        "executionId": "f0007817-ad21-46c7-bb0d-d842eb5c7e1f",
+        "chatSessionId": "sess_ab4dc680-8926-4d1f-94da-71d466320b3b",
+        "timestamp": 1797017219510
+      }
+    ]
+  }
+}
