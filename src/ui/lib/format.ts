@@ -32,6 +32,32 @@ export function estimatedLabel(
   return `${base} ${suffix}`;
 }
 
+/** Entero con separador de miles de es-PE: `1240 → "1,240"`. */
+export function formatCount(value: number): string {
+  return Math.round(value).toLocaleString('es-PE');
+}
+
+/** Delta con signo explícito: `"+2"`, `"−1,240"` (U+2212) o `"±0"`. */
+export function formatSignedDelta(before: number, after: number): string {
+  const diff = Math.round(after - before);
+  if (diff === 0) return '±0';
+  return `${diff > 0 ? '+' : '\u2212'}${formatCount(Math.abs(diff))}`;
+}
+
+/** Minutos estimados legibles: `0.4 → "< 1 min"`, `7.6 → "8 min"`. */
+export function formatMinutes(minutes: number): string {
+  if (!Number.isFinite(minutes) || minutes < 0) return '—';
+  if (minutes < 1) return '< 1 min';
+  return `${Math.round(minutes)} min`;
+}
+
+/** Distancia legible en es-PE. */
+export function formatDistance(meters: number): string {
+  if (meters >= 1000)
+    return `${(meters / 1000).toLocaleString('es-PE', { maximumFractionDigits: 1 })} km`;
+  return `${Math.round(meters).toLocaleString('es-PE')} m`;
+}
+
 /** Recorta el ranking a los primeros K elementos (K negativo o no finito → 0). */
 export function sortedPumpsLimit<T>(pumps: readonly T[], k: number): T[] {
   const limit = Number.isFinite(k) ? Math.max(0, Math.floor(k)) : 0;

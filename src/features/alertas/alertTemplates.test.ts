@@ -51,8 +51,8 @@ describe('alertTemplates: contenido', () => {
     const sms = buildSmsAlert(input());
     expect(sms.overallLevel).toBe(3);
     expect(sms.text).toContain('ALERTA');
-    expect(sms.text).toContain('Av. Bolognesi con Av. Balta: Nivel 3 (>30 cm estimado, vía bloqueada)');
-    expect(sms.text).toContain('Av. Sáenz Peña con Calle Elías Aguirre: Nivel 2 (15–30 cm estimado)');
+    expect(sms.text).toContain('Av. Francisco Bolognesi con Av. José Balta: Nivel 3 (>30 cm estimado, vía bloqueada)');
+    expect(sms.text).toContain('Av. Sáenz Peña con Av. Elías Aguirre: Nivel 2 (15–30 cm estimado)');
     expect(sms.text).toContain('Ruta alterna A');
     expect(sms.text).not.toContain('Elvira');
     expect(sms.text).toContain('Niveles estimados');
@@ -66,7 +66,7 @@ describe('alertTemplates: contenido', () => {
     expect(coer.text).toContain('Situación general: Nivel 3 (Rojo): crítico, >30 cm estimado, vía bloqueada.');
     expect(coer.text).toContain('riesgo eléctrico');
     expect(coer.text).toContain('no son mediciones exactas');
-    expect(coer.streets.map((s) => s.label)[0]).toBe('Av. Bolognesi con Av. Balta');
+    expect(coer.streets.map((s) => s.label)[0]).toBe('Av. Francisco Bolognesi con Av. José Balta');
   });
 
   it('sin confirmados el SMS informa que no hay vías afectadas', () => {

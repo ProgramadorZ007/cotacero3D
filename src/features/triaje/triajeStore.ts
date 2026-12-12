@@ -17,8 +17,9 @@ import {
   type TriageSuggestion,
 } from './types';
 
-export const STORAGE_KEY = 'cotacero:triaje:v1';
-const STORAGE_VERSION = 1;
+// v2: los reportes de demo pasaron a cruces reales del grafo; los datos v1 se descartan.
+export const STORAGE_KEY = 'cotacero:triaje:v2';
+const STORAGE_VERSION = 2;
 
 /** Subconjunto de la API Storage que usa el store (permite inyectar un falso en pruebas). */
 export interface StorageLike {

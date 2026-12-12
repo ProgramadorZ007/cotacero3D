@@ -10,10 +10,12 @@ import {
   type Dispatch,
   type ReactNode,
 } from "react";
+import type { Building, HealthFacility } from "../../engine/index";
 import type { EdgeId } from "../../types/domain";
-import type { SimulationSnapshot } from "../../data/simulated/types";
+import type { RouteQuery, SimulationSnapshot } from "../../data/simulated/types";
 import type { RoadNetwork } from "../../data/engine/types";
 import type { DataPhase, EngineSession } from "./useEngineSession";
+import { useReportBlockedEdges } from "./useReportBlockedEdges";
 import {
   initialViewerState,
   viewerReducer,
@@ -21,20 +23,24 @@ import {
   type ViewerState,
 } from "./viewerState";
 
+/** Origen del mapa base: OpenFreeMap en línea o estilo local sin conexión. */
+export type BasemapMode = "cargando" | "en-linea" | "local";
+
+/** Intervalo de la reproducción del timeline, en milisegundos por hora simulada. */
+export const PLAY_INTERVAL_MS = 900;
+
 export interface ViewerContextValue {
   state: ViewerState;
   dispatch: Dispatch<ViewerAction>;
-  /** Aviso de fallo al cargar el mapa base (Req. 9.7). */
-  basemapError: boolean;
-  setBasemapError: (value: boolean) => void;
-  /** Aviso de fallo al cargar los edificios (Req. 7.7). */
-  buildingsError: boolean;
-  setBuildingsError: (value: boolean) => void;
+  /** Mapa base en uso. */
+  basemapMode: BasemapMode;
+  setBasemapMode: (mode: BasemapMode) => void;
   /** Tramos bloqueados por reportes ciudadanos confirmados en Nivel 3 (módulo de triaje). */
   reportBlockedEdgeIds: readonly EdgeId[];
-  setReportBlockedEdgeIds: (ids: readonly EdgeId[]) => void;
   /** Red vial activa (motor o respaldo simulado). */
   network: RoadNetwork;
+  buildings: readonly Building[];
+  healthFacilities: readonly HealthFacility[];
   /** Fase de carga de datos. */
   phase: DataPhase;
   /** Aviso en español de carga o cálculo fallido; null si no hay. */
@@ -53,46 +59,55 @@ export interface ViewerProviderProps {
 
 export function ViewerProvider({ session, children }: ViewerProviderProps) {
   const [state, dispatch] = useReducer(viewerReducer, initialViewerState);
-  const [basemapError, setBasemapError] = useState(false);
-  const [buildingsError, setBuildingsError] = useState(false);
-  const [reportBlockedEdgeIds, setReportBlockedEdgeIds] = useState<
-    readonly EdgeId[]
-  >([]);
+  const [basemapMode, setBasemapMode] = useState<BasemapMode>("cargando");
 
-  const { feed, network, phase, notice } = session;
+  const { feed, network, phase, notice, buildings, healthFacilities } = session;
   const { snapshot, computing } = useSyncExternalStore(
     feed.subscribe,
     feed.getState,
   );
+  const reportBlockedEdgeIds = useReportBlockedEdges(network);
 
-  // Cualquier cambio de escenario, hora, k o bloqueos solicita un nuevo c�lculo.
+  // Cualquier cambio de escenario, hora, K, bloqueos o ruta solicita un nuevo cálculo.
   // El alimentador del motor fusiona solicitudes iguales a la en curso.
-  const { scenario, hour, k } = state;
+  const { scenario, hour, k, profile, origin, destination } = state;
+  const route = useMemo<RouteQuery>(
+    () => ({ origin: origin.position, destination: destination.position, profile }),
+    [origin.position, destination.position, profile],
+  );
   useEffect(() => {
-    feed.request({ scenario, hour, k, blockedEdgeIds: reportBlockedEdgeIds });
-  }, [feed, scenario, hour, k, reportBlockedEdgeIds]);
+    feed.request({ scenario, hour, k, blockedEdgeIds: reportBlockedEdgeIds, route });
+  }, [feed, scenario, hour, k, reportBlockedEdgeIds, route]);
+
+  // Reproducción del timeline: avanza una hora por intervalo hasta +48 h.
+  const { playing } = state;
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => dispatch({ type: "tick" }), PLAY_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [playing]);
 
   const value = useMemo<ViewerContextValue>(
     () => ({
       state,
       dispatch,
-      basemapError,
-      setBasemapError,
-      buildingsError,
-      setBuildingsError,
+      basemapMode,
+      setBasemapMode,
       reportBlockedEdgeIds,
-      setReportBlockedEdgeIds,
       network,
+      buildings,
+      healthFacilities,
       phase,
       notice,
       computing,
     }),
     [
       state,
-      basemapError,
-      buildingsError,
+      basemapMode,
       reportBlockedEdgeIds,
       network,
+      buildings,
+      healthFacilities,
       phase,
       notice,
       computing,

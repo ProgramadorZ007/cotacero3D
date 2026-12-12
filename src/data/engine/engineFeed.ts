@@ -4,6 +4,7 @@ import type { SimulationSnapshot } from "../simulated/types";
 import { createEngineContext } from "./engineContext";
 import { createEngineSimulator, type EngineSimulator } from "./engineDataSource";
 import type { LoadedEngineData } from "./loadEngineData";
+import { routeSignature } from "./tacticalRoute";
 import type {
   EngineDeps,
   FeedState,
@@ -198,7 +199,8 @@ function sameQuery(a: SnapshotQuery, b: SnapshotQuery): boolean {
     a.scenario === b.scenario &&
     a.hour === b.hour &&
     a.k === b.k &&
-    sameIds(a.blockedEdgeIds, b.blockedEdgeIds)
+    sameIds(a.blockedEdgeIds, b.blockedEdgeIds) &&
+    routeSignature(a.route) === routeSignature(b.route)
   );
 }
 

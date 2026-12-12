@@ -66,7 +66,8 @@ describe('triajeStore: confirmación y bloqueo', () => {
     expect(confirmed?.status).toBe('verificado');
     expect(confirmed?.finalLevel).toBe(3);
     expect(confirmed?.operatorNote).toBe('acceso cerrado');
-    expect(store.getBlockedEdgeIdsByReports()).toEqual(['osm-w-5120-a', 'osm-w-5120-b']);
+    // Aristas reales del grafo a ≤ 25 m del acceso al Hospital Las Mercedes (nodo n1254).
+    expect(store.getBlockedEdgeIdsByReports()).toEqual(['e1378', 'e1379']);
     expect(store.getPendingSortedByUrgency()).toHaveLength(3);
   });
 
@@ -95,9 +96,9 @@ describe('triajeStore: confirmación y bloqueo', () => {
       level: 1,
       geometry: [[lng - 0.001, lat + dLat], [lng + 0.001, lat + dLat]] satisfies LngLat[],
     });
-    const edges = [near('cerca-1', 0.00008), near('cerca-2', -0.00012), near('lejos', 0.001), near('osm-w-5120-a', 0)];
+    const edges = [near('cerca-1', 0.00008), near('cerca-2', -0.00012), near('lejos', 0.001), near('e1378', 0)];
     store.confirmReport('demo-hospital', 3);
-    expect(store.getBlockedEdgeIdsByReports(edges)).toEqual(['cerca-1', 'cerca-2', 'osm-w-5120-a', 'osm-w-5120-b']);
+    expect(store.getBlockedEdgeIdsByReports(edges)).toEqual(['cerca-1', 'cerca-2', 'e1378', 'e1379']);
   });
 
   it('descartar saca el reporte de la cola y no bloquea', () => {
@@ -159,7 +160,7 @@ describe('triajeStore: persistencia', () => {
     expect(created.reportedAt).toBe('2026-02-14T12:00:00.000Z');
     const raw = storage.data.get(STORAGE_KEY);
     expect(raw).toBeDefined();
-    expect(JSON.parse(raw ?? '{}').version).toBe(1);
+    expect(JSON.parse(raw ?? '{}').version).toBe(2);
     expect(newStore(storage).getReports()).toHaveLength(5);
   });
 

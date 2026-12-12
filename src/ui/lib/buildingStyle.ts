@@ -1,87 +1,62 @@
 /**
- * Estilo de edificios: altura y color, tanto como funciones TypeScript puras
- * como expresiones de estilo de MapLibre, más un evaluador mínimo para
- * compararlas en pruebas.
+ * Edificios 3D a partir de las huellas reales de OSM del dataset (`chiclayo-base.json`).
+ * Altura: `height` de OSM, o pisos × 3 m, o 7 m si no hay dato (altura estimada).
  */
+import type { ExpressionSpecification } from 'maplibre-gl'
+import type { Feature, FeatureCollection, Polygon } from 'geojson'
+import type { Building, HealthFacility } from '../../engine/index'
 
-/** Color Cyan de hospitales (misma constante que `levels.ts`). */
-export const HOSPITAL_COLOR = '#06B6D4';
-/** Color de edificio común (misma constante que `levels.ts`). */
-export const BUILDING_COLOR = '#1E293B';
-/** Altura por defecto, en metros. */
-export const DEFAULT_BUILDING_HEIGHT = 9;
+/** Metros por piso usados cuando OSM solo trae `building:levels`. */
+export const METERS_PER_LEVEL = 3
+/** Altura estimada cuando OSM no trae altura ni pisos. */
+export const DEFAULT_BUILDING_HEIGHT = 7
 
-/** Devuelve `raw` si es un número finito mayor que 0; en otro caso 9. */
-export function normalizeBuildingHeight(raw: unknown): number {
-  return typeof raw === 'number' && Number.isFinite(raw) && raw > 0
-    ? raw
-    : DEFAULT_BUILDING_HEIGHT;
+export interface BuildingProps {
+  height: number
+  isHealth: boolean
+  name: string
 }
 
-/** Cyan para hospitales; slate oscuro para el resto. */
-export function buildingColor(isHospital: boolean): string {
-  return isHospital ? HOSPITAL_COLOR : BUILDING_COLOR;
+/** Altura estimada en metros (siempre finita y > 0). */
+export function buildingHeight(b: Pick<Building, 'heightM' | 'levels'>): number {
+  if (b.heightM !== undefined && Number.isFinite(b.heightM) && b.heightM > 0) return b.heightM
+  if (b.levels !== undefined && Number.isFinite(b.levels) && b.levels > 0) return b.levels * METERS_PER_LEVEL
+  return DEFAULT_BUILDING_HEIGHT
 }
 
-/** Expresión de `fill-extrusion-height` para MapLibre. */
-export const heightExpr = [
-  'case',
-  ['all', ['has', 'height'], ['>', ['to-number', ['get', 'height'], 0], 0]],
-  ['to-number', ['get', 'height']],
-  9,
-] as const;
+function closedRing(footprint: Building['footprint']): number[][] {
+  const ring = footprint.map(([lng, lat]) => [lng, lat])
+  const first = ring[0]
+  const last = ring[ring.length - 1]
+  if (first && last && (first[0] !== last[0] || first[1] !== last[1])) ring.push([first[0], first[1]])
+  return ring
+}
 
-/** Expresión de `fill-extrusion-color` para MapLibre. */
-export const colorExpr = [
-  'case',
-  ['==', ['get', 'isHospital'], true],
-  '#06B6D4',
-  '#1E293B',
-] as const;
-
-export type BuildingStyleProperties = Readonly<Record<string, unknown>>;
-
-/**
- * Emula `to-number` de MapLibre para un valor de propiedad:
- * números se devuelven tal cual, cadenas numéricas se convierten,
- * booleanos dan 0/1 y `null` da 0. Devuelve `undefined` si no es convertible.
- */
-function toNumber(value: unknown): number | undefined {
-  if (typeof value === 'number') return value;
-  if (value === null) return 0;
-  if (typeof value === 'boolean') return value ? 1 : 0;
-  if (typeof value === 'string') {
-    if (value.trim() === '') return undefined;
-    const n = Number(value);
-    return Number.isNaN(n) ? undefined : n;
+/** FeatureCollection de extrusiones. Marca como centro de salud el edificio con el mismo id OSM. */
+export function buildingsFeatureCollection(
+  buildings: readonly Building[],
+  facilities: readonly HealthFacility[],
+): FeatureCollection<Polygon, BuildingProps> {
+  const health = new Map(facilities.map((f) => [f.id, f.name ?? ''] as const))
+  const features: Feature<Polygon, BuildingProps>[] = []
+  for (const b of buildings) {
+    const ring = closedRing(b.footprint)
+    if (ring.length < 4) continue
+    features.push({
+      type: 'Feature',
+      properties: { height: buildingHeight(b), isHealth: health.has(b.id), name: health.get(b.id) ?? '' },
+      geometry: { type: 'Polygon', coordinates: [ring] },
+    })
   }
-  return undefined;
+  return { type: 'FeatureCollection', features }
 }
 
-/**
- * Evalúa `heightExpr` sobre las propiedades de un feature.
- *
- * Alineación con `normalizeBuildingHeight`:
- * - number finito > 0 → el valor; number <= 0, NaN, null y undefined (ausente) → 9.
- * - Infinity/-Infinity: MapLibre los devolvería tal cual, pero un GeoJSON (JSON)
- *   no puede contenerlos; el evaluador exige resultado finito para coincidir
- *   con `normalizeBuildingHeight` y devuelve 9.
- * - Diferencia deliberada: una cadena numérica ("12") se convierte a 12 como hace
- *   `to-number` en MapLibre, mientras que `normalizeBuildingHeight` (que solo
- *   acepta `number`) devuelve 9. Las pruebas de equivalencia deben limitarse a
- *   entradas number/null/undefined o excluir cadenas numéricas.
- */
-export function evalHeightExpr(properties: BuildingStyleProperties): number {
-  if (!('height' in properties) || properties.height === undefined) {
-    return DEFAULT_BUILDING_HEIGHT;
-  }
-  const n = toNumber(properties.height);
-  return n !== undefined && Number.isFinite(n) && n > 0
-    ? n
-    : DEFAULT_BUILDING_HEIGHT;
-}
+/** Gradiente sutil por altura; los centros de salud en cian apagado. */
+export const buildingColorExpr: ExpressionSpecification = [
+  'case',
+  ['==', ['get', 'isHealth'], true],
+  '#0e7490',
+  ['interpolate', ['linear'], ['get', 'height'], 3, '#1e293b', 12, '#2b3a55', 30, '#475569'],
+]
 
-/** Evalúa `colorExpr` sobre las propiedades de un feature. */
-export function evalColorExpr(properties: BuildingStyleProperties): string {
-  return properties.isHospital === true ? HOSPITAL_COLOR : BUILDING_COLOR;
-}
+export const buildingHeightExpr: ExpressionSpecification = ['get', 'height']

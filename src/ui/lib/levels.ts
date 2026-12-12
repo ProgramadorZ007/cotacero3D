@@ -25,17 +25,28 @@ const PRESENTATION: Readonly<Record<FloodLevel, LevelPresentation>> = {
     label: 'Nivel 2',
     colorHex: '#F59E0B',
     tailwindClass: 'text-amber-500',
-    description: 'estimado 15 a 30 cm',
+    description: '15–30 cm estimado',
   },
   3: {
     label: 'Nivel 3',
     colorHex: '#EF4444',
     tailwindClass: 'text-red-500',
-    description: 'mayor a 30 cm',
+    description: 'mayor a 30 cm estimado, vía bloqueada',
   },
 };
 
 /** Devuelve la presentación (etiqueta, color y descripción) de un nivel operativo. */
 export function levelPresentation(level: FloodLevel): LevelPresentation {
   return PRESENTATION[level];
+}
+
+const SITUATION: Readonly<Record<FloodLevel, string>> = {
+  1: 'Normal',
+  2: 'Alerta estimada',
+  3: 'Emergencia estimada',
+};
+
+/** Estado operativo global para la barra superior, p. ej. "Nivel 3 · Emergencia estimada". */
+export function situationLabel(level: FloodLevel): string {
+  return `${PRESENTATION[level].label} · ${SITUATION[level]}`;
 }

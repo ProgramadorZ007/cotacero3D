@@ -24,10 +24,12 @@ export interface AlertDispatcherProps {
   /** Conector opcional a Bedrock para el resumen ejecutivo (STUB en esta fase). */
   executiveSummaryInvoker?: ExecutiveSummaryOptions['invoke'];
   className?: string;
+  /** Dentro del panel lateral: sin fondo propio. */
+  embedded?: boolean;
 }
 
 const CHANNELS: readonly { id: AlertChannel; label: string; icon: typeof MessageSquare }[] = [
-  { id: 'SMS_WHATSAPP', label: 'SMS / WhatsApp', icon: MessageSquare },
+  { id: 'SMS_WHATSAPP', label: 'Breve (SMS / WhatsApp)', icon: MessageSquare },
   { id: 'COMUNICADO_COER', label: 'Comunicado COER', icon: FileText },
 ];
 
@@ -44,6 +46,7 @@ export function AlertDispatcher({
   areaName = 'Chiclayo',
   executiveSummaryInvoker,
   className = '',
+  embedded = false,
 }: AlertDispatcherProps) {
   const { confirmed } = useTriajeStore(store);
   const source = reports ?? confirmed;
@@ -85,7 +88,7 @@ export function AlertDispatcher({
   }
 
   return (
-    <section className={`${PANEL_CLASS} flex w-full max-w-md flex-col gap-3 p-4 ${className}`} aria-label="Difusión de alertas">
+    <section className={`${embedded ? 'text-slate-200' : `${PANEL_CLASS} max-w-md p-4`} flex w-full flex-col gap-3 ${className}`} aria-label="Difusión de alertas">
       <header className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Megaphone className="h-5 w-5 text-[#06B6D4]" aria-hidden="true" />
@@ -105,7 +108,7 @@ export function AlertDispatcher({
             role="tab"
             aria-selected={channel === id}
             onClick={() => setChannel(id)}
-            className={`flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs ${
+            className={`flex min-h-11 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs ${
               channel === id ? 'bg-[#06B6D4]/15 text-[#67E8F9]' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -123,10 +126,10 @@ export function AlertDispatcher({
 
       <div className="flex gap-2">
         <button type="button" className={`${BUTTON_PRIMARY} flex-1`} onClick={() => void handleCopy()}>
-          <Copy className="h-4 w-4" aria-hidden="true" /> Copiar alerta
+          <Copy className="h-4 w-4" aria-hidden="true" /> Copiar
         </button>
         <button type="button" className={`${BUTTON_GHOST} flex-1`} onClick={() => void handleShare()}>
-          <Share2 className="h-4 w-4" aria-hidden="true" /> Compartir
+          <Share2 className="h-4 w-4" aria-hidden="true" /> Compartir WhatsApp
         </button>
       </div>
       {feedback && (

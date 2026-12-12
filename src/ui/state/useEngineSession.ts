@@ -18,6 +18,7 @@ import type {
   SnapshotFeed,
   SnapshotQuery,
 } from "../../data/engine/types";
+import type { Building, HealthFacility } from "../../engine/index";
 import { initialViewerState } from "./viewerState";
 
 export type DataPhase = "cargando" | "motor" | "respaldo";
@@ -28,6 +29,10 @@ export interface EngineSession {
   notice: string | null;
   feed: SnapshotFeed;
   network: RoadNetwork;
+  /** Edificios reales de OSM del dataset (vacío en respaldo). */
+  buildings: readonly Building[];
+  /** Centros de salud de OSM del dataset (vacío en respaldo). */
+  healthFacilities: readonly HealthFacility[];
 }
 
 /** Snapshot vacío mostrado mientras se cargan los datos. */
@@ -85,6 +90,8 @@ function loadingSession(): EngineSession {
     notice: null,
     feed: createSyncFeed(emptySource, INITIAL_QUERY),
     network: EMPTY_NETWORK,
+    buildings: [],
+    healthFacilities: [],
   };
 }
 
@@ -98,6 +105,8 @@ function fallbackSession(notice: string): EngineSession {
       edgeIds: new Set(FIXTURE_EDGES.map((edge) => edge.id)),
       origin: "simulado",
     },
+    buildings: [],
+    healthFacilities: [],
   };
 }
 
@@ -161,6 +170,8 @@ export function useEngineSession(): EngineSession {
           edgeIds: new Set(edges.map((edge) => edge.id)),
           origin: "motor",
         },
+        buildings: loaded.value.dataset.buildings,
+        healthFacilities: loaded.value.dataset.healthFacilities,
       });
       feed.request(INITIAL_QUERY);
     })();

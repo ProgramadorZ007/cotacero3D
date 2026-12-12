@@ -1,36 +1,21 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo } from "react";
 import { projectBlockedEdges } from "../../data/engine/network";
+import type { RoadNetwork } from "../../data/engine/types";
 import { blockedEdgeIds, useTriajeStore } from "../../features/triaje/triajeStore";
 import type { EdgeId } from "../../types/domain";
-import { useViewer } from "./ViewerProvider";
-
-function sameContent(a: readonly EdgeId[], b: readonly EdgeId[]): boolean {
-  return a.length === b.length && a.every((id, i) => id === b[i]);
-}
 
 /**
- * Mantiene `reportBlockedEdgeIds` del visor sincronizado con el almacén de triaje:
- * incluye los reportes ya guardados al montar y solo escribe si el contenido cambió.
+ * Tramos bloqueados por reportes CONFIRMADOS en Nivel 3 (aristas a ≤ 25 m), derivados
+ * del almacén de triaje. Como el almacén se persiste en localStorage, los bloqueos
+ * valen desde el primer render y tras recargar la página.
+ * La referencia solo cambia si cambia el contenido, para no recalcular el motor de más.
  */
-export function useReportBlockedEdges(): void {
+export function useReportBlockedEdges(network: RoadNetwork): readonly EdgeId[] {
   const { reports } = useTriajeStore();
-  const { network, setReportBlockedEdgeIds } = useViewer();
-  const lastRef = useRef<readonly EdgeId[] | null>(null);
-
-  const projected = useMemo(
-    () => projectBlockedEdges(blockedEdgeIds(reports, network.edges), network),
+  // Los ids de tramo no contienen comas: la firma identifica el contenido.
+  const signature = useMemo(
+    () => projectBlockedEdges(blockedEdgeIds(reports, network.edges), network).join(","),
     [reports, network],
   );
-
-  useEffect(() => {
-    const last = lastRef.current;
-    if (last !== null && sameContent(last, projected)) return;
-    // Primer paso: el valor inicial del visor es [], no se escribe si no hay nada.
-    if (last === null && projected.length === 0) {
-      lastRef.current = projected;
-      return;
-    }
-    lastRef.current = projected;
-    setReportBlockedEdgeIds(projected);
-  }, [projected, setReportBlockedEdgeIds]);
+  return useMemo(() => (signature === "" ? [] : signature.split(",")), [signature]);
 }

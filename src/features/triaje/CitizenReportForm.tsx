@@ -20,7 +20,11 @@ export interface CitizenReportFormProps {
   adapter?: TriajeCloudAdapter;
   /** Se llama cuando el reporte se crea localmente (estado PENDIENTE). */
   onSubmitted?: (reportId: string) => void;
+  /** Descarta el punto del mapa y vuelve al selector de intersecciones. */
+  onClearCoords?: () => void;
   className?: string;
+  /** Dentro del panel lateral: sin fondo propio y con el botón de envío fijo al pie. */
+  embedded?: boolean;
 }
 
 type PhotoState =
@@ -35,7 +39,9 @@ export function CitizenReportForm({
   store = getTriajeStore(),
   adapter,
   onSubmitted,
+  onClearCoords,
   className = '',
+  embedded = false,
 }: CitizenReportFormProps) {
   const ids = useId();
   const [cloudAdapter] = useState<TriajeCloudAdapter>(() => adapter ?? createLazyDefaultAdapter());
@@ -107,12 +113,15 @@ export function CitizenReportForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className={`${PANEL_CLASS} flex w-full max-w-md flex-col gap-4 p-4 ${className}`}>
+    <form
+      onSubmit={handleSubmit}
+      className={`${embedded ? 'text-slate-200' : `${PANEL_CLASS} max-w-md p-4`} flex w-full flex-col gap-4 ${className}`}
+    >
       <header className="flex items-center gap-2">
         <Camera className="h-5 w-5 text-[#06B6D4]" aria-hidden="true" />
         <div>
-          <h2 className="text-sm font-semibold text-slate-100">Reportar incidente</h2>
-          <p className="text-xs text-slate-400">Vista Ciudadano · Sensor en vivo</p>
+          <h2 className="text-sm font-semibold text-slate-100">Reportar aniego o bloqueo</h2>
+          <p className="text-xs text-slate-400">Un operador del COER valida cada reporte</p>
         </div>
       </header>
 
@@ -122,7 +131,7 @@ export function CitizenReportForm({
           {INCIDENT_TYPES.map((type) => (
             <label
               key={type}
-              className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
+              className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
                 incidentType === type ? 'border-[#06B6D4]/70 bg-[#06B6D4]/10 text-slate-100' : 'border-slate-800 bg-slate-900/50 text-slate-300'
               }`}
             >
@@ -145,22 +154,30 @@ export function CitizenReportForm({
           <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> Ubicación
         </span>
         {usingMap ? (
-          <p className="rounded-lg border border-[#06B6D4]/40 bg-[#06B6D4]/10 px-3 py-2 text-sm text-slate-200 tabular-nums">
-            Punto del mapa: {formatCoords(position)}
-          </p>
+          <div className="flex items-center gap-2 rounded-lg border border-[#06B6D4]/40 bg-[#06B6D4]/10 px-3 py-2 text-sm text-slate-200">
+            <span className="flex-1 tabular-nums">Punto del mapa: {formatCoords(position)}</span>
+            {onClearCoords && (
+              <button type="button" className={`${BUTTON_GHOST} px-2 py-1 text-xs`} onClick={onClearCoords}>
+                Usar intersección
+              </button>
+            )}
+          </div>
         ) : (
-          <select
-            aria-label="Intersección conocida"
-            value={locationId}
-            onChange={(e) => setLocationId(e.target.value)}
-            className={FIELD_CLASS}
-          >
-            {CHICLAYO_KNOWN_LOCATIONS.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.label}
-              </option>
-            ))}
-          </select>
+          <>
+            <select
+              aria-label="Intersección conocida"
+              value={locationId}
+              onChange={(e) => setLocationId(e.target.value)}
+              className={FIELD_CLASS}
+            >
+              {CHICLAYO_KNOWN_LOCATIONS.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.label}
+                </option>
+              ))}
+            </select>
+            <p className="text-xs text-cyan-300">o toca el mapa para fijar el punto exacto</p>
+          </>
         )}
         <p className="text-xs text-slate-500 tabular-nums">
           Tramos viales afectados estimados: {affectedEdgeIds.length}
@@ -178,7 +195,7 @@ export function CitizenReportForm({
           type="file"
           accept="image/*"
           onChange={(e) => void handlePhoto(e)}
-          className="block w-full text-xs text-slate-400 file:mr-3 file:rounded-md file:border file:border-slate-700 file:bg-slate-900 file:px-3 file:py-1.5 file:text-slate-200"
+          className="block w-full text-xs text-slate-400 file:mr-3 file:min-h-11 file:rounded-md file:border file:border-slate-700 file:bg-slate-900 file:px-3 file:py-2 file:text-slate-200"
         />
         {photo.status === 'procesando' && (
           <p className="flex items-center gap-2 text-xs text-slate-400">
@@ -220,9 +237,11 @@ export function CitizenReportForm({
 
       <SuggestionPreview suggestion={suggestion} />
 
-      <button type="submit" className={BUTTON_PRIMARY} disabled={photo.status === 'procesando'}>
-        <Send className="h-4 w-4" aria-hidden="true" /> Enviar reporte
-      </button>
+      <div className={embedded ? 'sticky bottom-0 -mx-1 bg-slate-950/95 px-1 py-2 backdrop-blur' : ''}>
+        <button type="submit" className={`${BUTTON_PRIMARY} w-full`} disabled={photo.status === 'procesando'}>
+          <Send className="h-4 w-4" aria-hidden="true" /> Enviar reporte
+        </button>
+      </div>
 
       {lastReport && (
         <div className="space-y-1 rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 p-3 text-xs text-slate-200" role="status">

@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Pruebas del motor al guardar",
+      "description": "Ejecuta las pruebas de Vitest del motor (src/engine) cada vez que el agente guarda un archivo .ts del motor. El motor debe seguir puro, determinista y sin imports de React, DOM, MapLibre ni AWS.",
+      "trigger": "PostFileSave",
+      "matcher": "src[\\\\/]engine[\\\\/].*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run src/engine"
+      },
+      "timeout": 180,
+      "enabled": true
+    }
+  ]
+}

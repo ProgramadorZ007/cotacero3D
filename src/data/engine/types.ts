@@ -11,13 +11,19 @@ import type {
   WeatherSeries,
   optimizePumps,
 } from "../../engine/index";
-import type { ScenarioId, SimulationSnapshot } from "../simulated/types";
+import type {
+  RouteQuery,
+  ScenarioId,
+  SimulationSnapshot,
+} from "../simulated/types";
 
 export interface SnapshotQuery {
   scenario: ScenarioId;
   hour: number; // entero 0..48 (se normaliza)
   k: number; // entero 0..10 (se normaliza)
   blockedEdgeIds: readonly EdgeId[]; // Bloqueos_Reporte, ya filtrados a la Red_Vial
+  /** Ruta táctica opcional (origen, destino y perfil elegidos en la UI). */
+  route?: RouteQuery | null;
 }
 
 export interface RoadNetwork {

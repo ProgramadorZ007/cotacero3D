@@ -28,6 +28,8 @@ export interface OperatorTriageQueueProps {
   /** Adaptador cloud para recibir reportes remotos. Por defecto, Amplify si está configurado. */
   adapter?: TriajeCloudAdapter;
   className?: string;
+  /** Dentro del panel lateral: sin fondo propio ni scroll interno. */
+  embedded?: boolean;
 }
 
 const LEVELS: readonly FloodLevel[] = [1, 2, 3];
@@ -39,10 +41,17 @@ function formatTime(iso: string): string {
 
 function PhotoBox({ report }: { report: TriageReport }) {
   if (report.photoDataUrl) {
-    return <img src={report.photoDataUrl} alt={`Foto del reporte en ${report.locationLabel ?? 'ubicación'}`} className="h-28 w-full rounded-md object-cover" />;
+    // object-contain: la foto se ve completa, sin recortes.
+    return (
+      <img
+        src={report.photoDataUrl}
+        alt={`Foto del reporte en ${report.locationLabel ?? 'ubicación'}`}
+        className="max-h-56 w-full rounded-md bg-slate-950 object-contain"
+      />
+    );
   }
   return (
-    <div className="flex h-28 w-full flex-col items-center justify-center gap-1 rounded-md border border-dashed border-slate-700 bg-slate-900/60 text-xs text-slate-500">
+    <div className="flex h-20 w-full flex-col items-center justify-center gap-1 rounded-md border border-dashed border-slate-700 bg-slate-900/60 text-xs text-slate-500">
       <ImageOff className="h-4 w-4" aria-hidden="true" />
       {report.photoEvicted ? 'Foto compactada para liberar espacio local' : report.s3Key ? 'Foto en la nube' : 'Sin foto'}
     </div>
@@ -56,7 +65,7 @@ function TriageCard({ report, onConfirm, onDiscard }: { report: TriageReport; on
 
   return (
     <li className="space-y-3 rounded-lg border border-slate-800 bg-slate-900/50 p-3">
-      <div className="grid grid-cols-[7rem_1fr] gap-3">
+      <div className="flex flex-col gap-2">
         <PhotoBox report={report} />
         <div className="min-w-0 space-y-1 text-xs">
           <p className="truncate text-sm font-medium text-slate-100">{report.locationLabel ?? 'Ubicación sin nombre'}</p>
@@ -93,7 +102,7 @@ function TriageCard({ report, onConfirm, onDiscard }: { report: TriageReport; on
               role="radio"
               aria-checked={level === l}
               onClick={() => setLevel(l)}
-              className={`flex-1 rounded-md border px-2 py-1.5 text-xs ${level === l ? `${LEVEL_STYLES[l].badge} ring-1 ${LEVEL_STYLES[l].ring}` : 'border-slate-800 bg-slate-900 text-slate-400'}`}
+              className={`min-h-11 flex-1 rounded-md border px-2 py-1.5 text-xs ${level === l ? `${LEVEL_STYLES[l].badge} ring-1 ${LEVEL_STYLES[l].ring}` : 'border-slate-800 bg-slate-900 text-slate-400'}`}
             >
               {LEVEL_STYLES[l].label}
             </button>
@@ -121,7 +130,7 @@ function TriageCard({ report, onConfirm, onDiscard }: { report: TriageReport; on
   );
 }
 
-export function OperatorTriageQueue({ store = getTriajeStore(), edges, onReportsChanged, adapter, className = '' }: OperatorTriageQueueProps) {
+export function OperatorTriageQueue({ store = getTriajeStore(), edges, onReportsChanged, adapter, className = '', embedded = false }: OperatorTriageQueueProps) {
   const { pending, processed, persistenceError, lastEvictedPhotos } = useTriajeStore(store);
   const [cloudAdapter] = useState<TriajeCloudAdapter>(() => adapter ?? createLazyDefaultAdapter());
   const [showProcessed, setShowProcessed] = useState(false);
@@ -132,7 +141,10 @@ export function OperatorTriageQueue({ store = getTriajeStore(), edges, onReports
   const notifyBlocked = () => onReportsChanged?.(store.getBlockedEdgeIdsByReports(edges));
 
   return (
-    <section className={`${PANEL_CLASS} flex w-full max-w-md flex-col gap-3 p-4 ${className}`} aria-label="Cola de triaje COER">
+    <section
+      className={`${embedded ? 'text-slate-200' : `${PANEL_CLASS} max-w-md p-4`} flex w-full flex-col gap-3 ${className}`}
+      aria-label="Cola de triaje COER"
+    >
       <header className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <ShieldAlert className="h-5 w-5 text-[#06B6D4]" aria-hidden="true" />
@@ -157,7 +169,7 @@ export function OperatorTriageQueue({ store = getTriajeStore(), edges, onReports
       {pending.length === 0 ? (
         <p className="rounded-lg border border-slate-800 bg-slate-900/40 p-4 text-center text-xs text-slate-500">No hay reportes pendientes.</p>
       ) : (
-        <ul className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto pr-1">
+        <ul className={`flex flex-col gap-3 ${embedded ? '' : 'max-h-[60vh] overflow-y-auto pr-1'}`}>
           {pending.map((r) => (
             <TriageCard
               // Si llega una sugerencia nueva (p. ej. de Bedrock), la tarjeta se reinicia con ese nivel.
@@ -178,7 +190,7 @@ export function OperatorTriageQueue({ store = getTriajeStore(), edges, onReports
           type="button"
           onClick={() => setShowProcessed((v) => !v)}
           aria-expanded={showProcessed}
-          className="flex w-full items-center justify-between px-3 py-2 text-xs text-slate-300"
+          className="flex min-h-11 w-full items-center justify-between px-3 py-2 text-xs text-slate-300"
         >
           <span className="flex items-center gap-2">
             <ListChecks className="h-4 w-4" aria-hidden="true" /> Procesados ({processed.length})
@@ -216,7 +228,7 @@ export function OperatorTriageQueue({ store = getTriajeStore(), edges, onReports
           notifyBlocked();
         }}
       >
-        <RotateCcw className="h-4 w-4" aria-hidden="true" /> Restaurar datos de demo
+        <RotateCcw className="h-4 w-4" aria-hidden="true" /> Restaurar demo
       </button>
     </section>
   );

@@ -8,7 +8,6 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "vitest --run",
-    "gen:buildings": "tsx scripts/generate-buildings.ts",
     "fetch:data": "tsx scripts/fetch-chiclayo.ts",
     "fetch:weather": "tsx scripts/fetch-weather.ts",
     "preview": "vite preview"

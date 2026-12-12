@@ -1,6 +1,7 @@
 /**
- * Reportes de demostración de Chiclayo. Coordenadas aproximadas y fechas de la temporada
- * de lluvias (febrero). Las fotos son SVG livianos en Data URI: no dependen de la red.
+ * Reportes de demostración de Chiclayo sobre cruces reales del grafo vial (ver
+ * chiclayoLocations.ts) y fechas de la temporada de lluvias (febrero).
+ * Las fotos son SVG livianos en Data URI: no dependen de la red.
  */
 import { CHICLAYO_KNOWN_LOCATIONS, type KnownLocation } from './chiclayoLocations';
 import type { TriageReport } from './types';
@@ -76,7 +77,7 @@ export function createDemoReports(): TriageReport[] {
     ),
     demoReport(
       'demo-hospital',
-      'hospital-regional',
+      'hospital-las-mercedes',
       {
         incidentType: 'aniego_no_registrado',
         description: 'Acceso de ambulancias a emergencia del hospital cubierto de agua.',
