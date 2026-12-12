@@ -1,0 +1,480 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Añadir `edgeLevels` y `ambulanceDestinationName` a `SimulationSnapshot`": [
+      {
+        "executionId": "7290871c-dbd3-467b-91a9-4c1d548c957c",
+        "chatSessionId": "sess_7bfaf230-87e9-4448-a50f-b9f887fc358f",
+        "timestamp": 1797034288203
+      },
+      {
+        "executionId": "7290871c-dbd3-467b-91a9-4c1d548c957c",
+        "chatSessionId": "sess_7bfaf230-87e9-4448-a50f-b9f887fc358f",
+        "timestamp": 1797034356332
+      }
+    ],
+    "1.4 Crear el Dataset_Mini de pruebas": [
+      {
+        "executionId": "7290871c-dbd3-467b-91a9-4c1d548c957c",
+        "chatSessionId": "sess_7bfaf230-87e9-4448-a50f-b9f887fc358f",
+        "timestamp": 1797034290396
+      },
+      {
+        "executionId": "7290871c-dbd3-467b-91a9-4c1d548c957c",
+        "chatSessionId": "sess_7bfaf230-87e9-4448-a50f-b9f887fc358f",
+        "timestamp": 1797034356967
+      }
+    ],
+    "1.2 Poblar `edgeLevels` en la Fuente_Simulada": [
+      {
+        "executionId": "7290871c-dbd3-467b-91a9-4c1d548c957c",
+        "chatSessionId": "sess_7bfaf230-87e9-4448-a50f-b9f887fc358f",
+        "timestamp": 1797034360759
+      },
+      {
+        "executionId": "7290871c-dbd3-467b-91a9-4c1d548c957c",
+        "chatSessionId": "sess_7bfaf230-87e9-4448-a50f-b9f887fc358f",
+        "timestamp": 1797034381524
+      }
+    ],
+    "1. Extender el contrato del Snapshot y preparar los datos de prueba": [
+      {
+        "executionId": "7290871c-dbd3-467b-91a9-4c1d548c957c",
+        "chatSessionId": "sess_7bfaf230-87e9-4448-a50f-b9f887fc358f",
+        "timestamp": 1797034381711
+      }
+    ],
+    "2.1 Crear `src/data/engine/loadEngineData.ts`": [
+      {
+        "executionId": "4da1c45e-bcfd-468c-a055-566ea663a2fc",
+        "chatSessionId": "sess_35559791-cc3d-4f99-99da-f3275f5f265e",
+        "timestamp": 1797034421344
+      },
+      {
+        "executionId": "4da1c45e-bcfd-468c-a055-566ea663a2fc",
+        "chatSessionId": "sess_35559791-cc3d-4f99-99da-f3275f5f265e",
+        "timestamp": 1797034448425
+      }
+    ],
+    "2. Implementar la carga asíncrona de datos": [
+      {
+        "executionId": "4da1c45e-bcfd-468c-a055-566ea663a2fc",
+        "chatSessionId": "sess_35559791-cc3d-4f99-99da-f3275f5f265e",
+        "timestamp": 1797034448664
+      }
+    ],
+    "3.1 Crear `src/data/engine/scenarios.ts`": [
+      {
+        "executionId": "d129e731-674f-4eb8-a345-838a47c60af8",
+        "chatSessionId": "sess_8ab09687-adbe-4404-8ace-ddf997a4dcfd",
+        "timestamp": 1797034485992
+      },
+      {
+        "executionId": "d129e731-674f-4eb8-a345-838a47c60af8",
+        "chatSessionId": "sess_8ab09687-adbe-4404-8ace-ddf997a4dcfd",
+        "timestamp": 1797034553461
+      }
+    ],
+    "3.5 Crear `src/data/engine/types.ts`": [
+      {
+        "executionId": "d129e731-674f-4eb8-a345-838a47c60af8",
+        "chatSessionId": "sess_8ab09687-adbe-4404-8ace-ddf997a4dcfd",
+        "timestamp": 1797034489144
+      },
+      {
+        "executionId": "d129e731-674f-4eb8-a345-838a47c60af8",
+        "chatSessionId": "sess_8ab09687-adbe-4404-8ace-ddf997a4dcfd",
+        "timestamp": 1797034554130
+      }
+    ],
+    "3.6 Crear `src/data/engine/engineContext.ts`": [
+      {
+        "executionId": "d129e731-674f-4eb8-a345-838a47c60af8",
+        "chatSessionId": "sess_8ab09687-adbe-4404-8ace-ddf997a4dcfd",
+        "timestamp": 1797034560502
+      },
+      {
+        "executionId": "d129e731-674f-4eb8-a345-838a47c60af8",
+        "chatSessionId": "sess_8ab09687-adbe-4404-8ace-ddf997a4dcfd",
+        "timestamp": 1797034608973
+      }
+    ],
+    "3. Implementar el mapeo de clima y el contexto del Motor": [
+      {
+        "executionId": "d129e731-674f-4eb8-a345-838a47c60af8",
+        "chatSessionId": "sess_8ab09687-adbe-4404-8ace-ddf997a4dcfd",
+        "timestamp": 1797034609248
+      }
+    ],
+    "4.1 Crear `src/data/engine/edgeLevels.ts`": [
+      {
+        "executionId": "69f829de-a734-4690-bec2-4af973ec823c",
+        "chatSessionId": "sess_ef19f65b-418e-4a0c-bccd-412111404e98",
+        "timestamp": 1797034817712
+      },
+      {
+        "executionId": "69f829de-a734-4690-bec2-4af973ec823c",
+        "chatSessionId": "sess_ef19f65b-418e-4a0c-bccd-412111404e98",
+        "timestamp": 1797034847579
+      }
+    ],
+    "4. Implementar niveles por tramo": [
+      {
+        "executionId": "69f829de-a734-4690-bec2-4af973ec823c",
+        "chatSessionId": "sess_ef19f65b-418e-4a0c-bccd-412111404e98",
+        "timestamp": 1797034847749
+      }
+    ],
+    "5.1 Crear `src/data/engine/pumpPlan.ts`": [
+      {
+        "executionId": "ec8cb12b-f14b-4a77-a3af-e41884b95114",
+        "chatSessionId": "sess_acad35c4-191e-4dcd-ad68-264c314734f0",
+        "timestamp": 1797034898132
+      },
+      {
+        "executionId": "ec8cb12b-f14b-4a77-a3af-e41884b95114",
+        "chatSessionId": "sess_acad35c4-191e-4dcd-ad68-264c314734f0",
+        "timestamp": 1797035000776
+      }
+    ],
+    "5. Implementar el plan de motobombas con caché": [
+      {
+        "executionId": "ec8cb12b-f14b-4a77-a3af-e41884b95114",
+        "chatSessionId": "sess_acad35c4-191e-4dcd-ad68-264c314734f0",
+        "timestamp": 1797035000975
+      }
+    ],
+    "6.1 Crear `src/data/engine/indicators.ts`": [
+      {
+        "executionId": "2e872824-12b2-4bd3-a617-71293e31b723",
+        "chatSessionId": "sess_e97fc8ef-35fe-40fd-8d8f-ec689f81ec1d",
+        "timestamp": 1797035033983
+      },
+      {
+        "executionId": "2e872824-12b2-4bd3-a617-71293e31b723",
+        "chatSessionId": "sess_e97fc8ef-35fe-40fd-8d8f-ec689f81ec1d",
+        "timestamp": 1797035111178
+      }
+    ],
+    "6.5 Crear `src/data/engine/ambulanceRoute.ts`": [
+      {
+        "executionId": "2e872824-12b2-4bd3-a617-71293e31b723",
+        "chatSessionId": "sess_e97fc8ef-35fe-40fd-8d8f-ec689f81ec1d",
+        "timestamp": 1797035036893
+      },
+      {
+        "executionId": "2e872824-12b2-4bd3-a617-71293e31b723",
+        "chatSessionId": "sess_e97fc8ef-35fe-40fd-8d8f-ec689f81ec1d",
+        "timestamp": 1797035112293
+      }
+    ],
+    "6.10 Crear `src/data/engine/bulletins.ts`": [
+      {
+        "executionId": "2e872824-12b2-4bd3-a617-71293e31b723",
+        "chatSessionId": "sess_e97fc8ef-35fe-40fd-8d8f-ec689f81ec1d",
+        "timestamp": 1797035041605
+      },
+      {
+        "executionId": "2e872824-12b2-4bd3-a617-71293e31b723",
+        "chatSessionId": "sess_e97fc8ef-35fe-40fd-8d8f-ec689f81ec1d",
+        "timestamp": 1797035113155
+      }
+    ],
+    "6. Implementar indicadores, ruta de ambulancia y boletines": [
+      {
+        "executionId": "2e872824-12b2-4bd3-a617-71293e31b723",
+        "chatSessionId": "sess_e97fc8ef-35fe-40fd-8d8f-ec689f81ec1d",
+        "timestamp": 1797035113421
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "7170e27d-63be-44a0-916f-2d05ad487d1e",
+        "chatSessionId": "sess_52cda1e3-d220-4cf2-a4db-059be2cb2e5d",
+        "timestamp": 1797035225901
+      },
+      {
+        "executionId": "7170e27d-63be-44a0-916f-2d05ad487d1e",
+        "chatSessionId": "sess_52cda1e3-d220-4cf2-a4db-059be2cb2e5d",
+        "timestamp": 1797035243548
+      }
+    ],
+    "8.1 Crear `src/data/engine/engineDataSource.ts`": [
+      {
+        "executionId": "faf0399c-4362-43f7-8aa0-ed2c90005ba4",
+        "chatSessionId": "sess_990fce1d-3189-4c04-9d51-f913c41a9122",
+        "timestamp": 1797035329953
+      },
+      {
+        "executionId": "faf0399c-4362-43f7-8aa0-ed2c90005ba4",
+        "chatSessionId": "sess_990fce1d-3189-4c04-9d51-f913c41a9122",
+        "timestamp": 1797035437754
+      }
+    ],
+    "8.6 Fijar y documentar las constantes de escenarios sintéticos sobre el dataset real": [
+      {
+        "executionId": "faf0399c-4362-43f7-8aa0-ed2c90005ba4",
+        "chatSessionId": "sess_990fce1d-3189-4c04-9d51-f913c41a9122",
+        "timestamp": 1797035441410
+      },
+      {
+        "executionId": "faf0399c-4362-43f7-8aa0-ed2c90005ba4",
+        "chatSessionId": "sess_990fce1d-3189-4c04-9d51-f913c41a9122",
+        "timestamp": 1797035485113
+      }
+    ],
+    "8. Ensamblar la Fuente_Motor síncrona": [
+      {
+        "executionId": "faf0399c-4362-43f7-8aa0-ed2c90005ba4",
+        "chatSessionId": "sess_990fce1d-3189-4c04-9d51-f913c41a9122",
+        "timestamp": 1797035485372
+      }
+    ],
+    "9.1 Crear `src/data/engine/syncFeed.ts`": [
+      {
+        "executionId": "6c7a43a6-2a12-4d45-b42e-7e552e07a642",
+        "chatSessionId": "sess_490aabc8-5625-4b90-9a28-bb0048af31b8",
+        "timestamp": 1797035535503
+      },
+      {
+        "executionId": "6c7a43a6-2a12-4d45-b42e-7e552e07a642",
+        "chatSessionId": "sess_490aabc8-5625-4b90-9a28-bb0048af31b8",
+        "timestamp": 1797035630868
+      }
+    ],
+    "9.2 Crear `src/data/engine/workerProtocol.ts` y `src/data/engine/engine.worker.ts`": [
+      {
+        "executionId": "6c7a43a6-2a12-4d45-b42e-7e552e07a642",
+        "chatSessionId": "sess_490aabc8-5625-4b90-9a28-bb0048af31b8",
+        "timestamp": 1797035537918
+      },
+      {
+        "executionId": "6c7a43a6-2a12-4d45-b42e-7e552e07a642",
+        "chatSessionId": "sess_490aabc8-5625-4b90-9a28-bb0048af31b8",
+        "timestamp": 1797035631792
+      }
+    ],
+    "9.3 Crear `src/data/engine/engineFeed.ts`": [
+      {
+        "executionId": "6c7a43a6-2a12-4d45-b42e-7e552e07a642",
+        "chatSessionId": "sess_490aabc8-5625-4b90-9a28-bb0048af31b8",
+        "timestamp": 1797035583753
+      },
+      {
+        "executionId": "6c7a43a6-2a12-4d45-b42e-7e552e07a642",
+        "chatSessionId": "sess_490aabc8-5625-4b90-9a28-bb0048af31b8",
+        "timestamp": 1797035632217
+      }
+    ],
+    "9. Implementar los Alimentadores": [
+      {
+        "executionId": "6c7a43a6-2a12-4d45-b42e-7e552e07a642",
+        "chatSessionId": "sess_490aabc8-5625-4b90-9a28-bb0048af31b8",
+        "timestamp": 1797035632376
+      }
+    ],
+    "10. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "48478ec2-3bde-4548-91b9-94857d64c678",
+        "chatSessionId": "sess_a5272331-8dde-4d9c-a20b-f0ab235da286",
+        "timestamp": 1797035698557
+      },
+      {
+        "executionId": "48478ec2-3bde-4548-91b9-94857d64c678",
+        "chatSessionId": "sess_a5272331-8dde-4d9c-a20b-f0ab235da286",
+        "timestamp": 1797035723488
+      }
+    ],
+    "11.1 Crear `src/ui/state/useEngineSession.ts`": [
+      {
+        "executionId": "43c1b1fa-72e6-4dde-a8d6-221519ea1b38",
+        "chatSessionId": "sess_90d482e0-75f3-4c4f-9056-64bd3a0cd852",
+        "timestamp": 1797035777767
+      },
+      {
+        "executionId": "43c1b1fa-72e6-4dde-a8d6-221519ea1b38",
+        "chatSessionId": "sess_90d482e0-75f3-4c4f-9056-64bd3a0cd852",
+        "timestamp": 1797035835885
+      }
+    ],
+    "11.2 Ampliar `ViewerProvider` para recibir `session`": [
+      {
+        "executionId": "43c1b1fa-72e6-4dde-a8d6-221519ea1b38",
+        "chatSessionId": "sess_90d482e0-75f3-4c4f-9056-64bd3a0cd852",
+        "timestamp": 1797035843108
+      },
+      {
+        "executionId": "43c1b1fa-72e6-4dde-a8d6-221519ea1b38",
+        "chatSessionId": "sess_90d482e0-75f3-4c4f-9056-64bd3a0cd852",
+        "timestamp": 1797035928818
+      }
+    ],
+    "11.3 Crear `src/data/engine/network.ts` y `src/ui/state/useReportBlockedEdges.ts`": [
+      {
+        "executionId": "43c1b1fa-72e6-4dde-a8d6-221519ea1b38",
+        "chatSessionId": "sess_90d482e0-75f3-4c4f-9056-64bd3a0cd852",
+        "timestamp": 1797035847232
+      },
+      {
+        "executionId": "43c1b1fa-72e6-4dde-a8d6-221519ea1b38",
+        "chatSessionId": "sess_90d482e0-75f3-4c4f-9056-64bd3a0cd852",
+        "timestamp": 1797035929902
+      }
+    ],
+    "11. Integrar la sesión de datos y el triaje en el estado del Visor": [
+      {
+        "executionId": "43c1b1fa-72e6-4dde-a8d6-221519ea1b38",
+        "chatSessionId": "sess_90d482e0-75f3-4c4f-9056-64bd3a0cd852",
+        "timestamp": 1797035930056
+      }
+    ],
+    "12.1 Actualizar `TopBar`": [
+      {
+        "executionId": "ca2bb8da-7b9f-4849-84c6-e61f308c62af",
+        "chatSessionId": "sess_09de18c4-cab0-4f82-9bd1-e62441c8f9f7",
+        "timestamp": 1797035994761
+      },
+      {
+        "executionId": "ca2bb8da-7b9f-4849-84c6-e61f308c62af",
+        "chatSessionId": "sess_09de18c4-cab0-4f82-9bd1-e62441c8f9f7",
+        "timestamp": 1797036046168
+      }
+    ],
+    "12.2 Actualizar `RoutesTab` y `PumpsTab`": [
+      {
+        "executionId": "ca2bb8da-7b9f-4849-84c6-e61f308c62af",
+        "chatSessionId": "sess_09de18c4-cab0-4f82-9bd1-e62441c8f9f7",
+        "timestamp": 1797035996784
+      },
+      {
+        "executionId": "ca2bb8da-7b9f-4849-84c6-e61f308c62af",
+        "chatSessionId": "sess_09de18c4-cab0-4f82-9bd1-e62441c8f9f7",
+        "timestamp": 1797036047227
+      }
+    ],
+    "12.3 Actualizar `IncidentsTab`": [
+      {
+        "executionId": "ca2bb8da-7b9f-4849-84c6-e61f308c62af",
+        "chatSessionId": "sess_09de18c4-cab0-4f82-9bd1-e62441c8f9f7",
+        "timestamp": 1797035999261
+      },
+      {
+        "executionId": "ca2bb8da-7b9f-4849-84c6-e61f308c62af",
+        "chatSessionId": "sess_09de18c4-cab0-4f82-9bd1-e62441c8f9f7",
+        "timestamp": 1797036047897
+      }
+    ],
+    "12. Conectar el HUD a la nueva sesión": [
+      {
+        "executionId": "ca2bb8da-7b9f-4849-84c6-e61f308c62af",
+        "chatSessionId": "sess_09de18c4-cab0-4f82-9bd1-e62441c8f9f7",
+        "timestamp": 1797036048518
+      }
+    ],
+    "13.1 Crear `src/ui/map/roadLayers.ts`": [
+      {
+        "executionId": "cbd77a0b-a10c-43ff-aaf9-444f94987c29",
+        "chatSessionId": "sess_fd48e618-0ada-4afd-9851-7123078748a4",
+        "timestamp": 1797036105551
+      },
+      {
+        "executionId": "cbd77a0b-a10c-43ff-aaf9-444f94987c29",
+        "chatSessionId": "sess_fd48e618-0ada-4afd-9851-7123078748a4",
+        "timestamp": 1797036182604
+      }
+    ],
+    "13.10 Crear `src/ui/map/useEngineLayers.ts`": [
+      {
+        "executionId": "cbd77a0b-a10c-43ff-aaf9-444f94987c29",
+        "chatSessionId": "sess_fd48e618-0ada-4afd-9851-7123078748a4",
+        "timestamp": 1797036185967
+      },
+      {
+        "executionId": "cbd77a0b-a10c-43ff-aaf9-444f94987c29",
+        "chatSessionId": "sess_fd48e618-0ada-4afd-9851-7123078748a4",
+        "timestamp": 1797036237294
+      }
+    ],
+    "13.11 Crear `src/ui/map/MapLegend.tsx`": [
+      {
+        "executionId": "cbd77a0b-a10c-43ff-aaf9-444f94987c29",
+        "chatSessionId": "sess_fd48e618-0ada-4afd-9851-7123078748a4",
+        "timestamp": 1797036243023
+      },
+      {
+        "executionId": "cbd77a0b-a10c-43ff-aaf9-444f94987c29",
+        "chatSessionId": "sess_fd48e618-0ada-4afd-9851-7123078748a4",
+        "timestamp": 1797036286553
+      }
+    ],
+    "13.12 Montar `useEngineLayers` y `MapLegend` en `MapCanvas`": [
+      {
+        "executionId": "cbd77a0b-a10c-43ff-aaf9-444f94987c29",
+        "chatSessionId": "sess_fd48e618-0ada-4afd-9851-7123078748a4",
+        "timestamp": 1797036291785
+      },
+      {
+        "executionId": "cbd77a0b-a10c-43ff-aaf9-444f94987c29",
+        "chatSessionId": "sess_fd48e618-0ada-4afd-9851-7123078748a4",
+        "timestamp": 1797036340051
+      }
+    ],
+    "13. Implementar las capas del mapa": [
+      {
+        "executionId": "cbd77a0b-a10c-43ff-aaf9-444f94987c29",
+        "chatSessionId": "sess_fd48e618-0ada-4afd-9851-7123078748a4",
+        "timestamp": 1797036340274
+      }
+    ],
+    "14. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c8d53885-2781-4908-876c-2f7057c47829",
+        "chatSessionId": "sess_f8e9df64-2643-4286-ab0a-6c0b29df581f",
+        "timestamp": 1797036535700
+      },
+      {
+        "executionId": "c8d53885-2781-4908-876c-2f7057c47829",
+        "chatSessionId": "sess_f8e9df64-2643-4286-ab0a-6c0b29df581f",
+        "timestamp": 1797036599068
+      }
+    ],
+    "15. Integrar todo en `App.tsx` y configurar el Worker de Vite": [
+      {
+        "executionId": "cd4abce0-573d-4e12-822e-bc2e6f9fd5bd",
+        "chatSessionId": "sess_5c82cb24-0ddc-47c6-92e3-87647c3b9fb7",
+        "timestamp": 1797036678565
+      },
+      {
+        "executionId": "cd4abce0-573d-4e12-822e-bc2e6f9fd5bd",
+        "chatSessionId": "sess_5c82cb24-0ddc-47c6-92e3-87647c3b9fb7",
+        "timestamp": 1797036730572
+      }
+    ],
+    "15.1 Conectar `useEngineSession` en `App.tsx`": [
+      {
+        "executionId": "cd4abce0-573d-4e12-822e-bc2e6f9fd5bd",
+        "chatSessionId": "sess_5c82cb24-0ddc-47c6-92e3-87647c3b9fb7",
+        "timestamp": 1797036728996
+      }
+    ],
+    "15.2 Configurar el Worker en `vite.config.ts` si es necesario": [
+      {
+        "executionId": "cd4abce0-573d-4e12-822e-bc2e6f9fd5bd",
+        "chatSessionId": "sess_5c82cb24-0ddc-47c6-92e3-87647c3b9fb7",
+        "timestamp": 1797036730378
+      }
+    ],
+    "16. Final checkpoint - Verificación completa del proyecto": [
+      {
+        "executionId": "ae8cc579-994b-49ce-aa30-7f996af5b66e",
+        "chatSessionId": "sess_c46b0ce2-cabe-473b-ac23-3495d59d0644",
+        "timestamp": 1797036894052
+      },
+      {
+        "executionId": "ae8cc579-994b-49ce-aa30-7f996af5b66e",
+        "chatSessionId": "sess_c46b0ce2-cabe-473b-ac23-3495d59d0644",
+        "timestamp": 1797037334676
+      }
+    ]
+  }
+}

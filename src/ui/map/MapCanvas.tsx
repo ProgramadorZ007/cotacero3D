@@ -2,6 +2,8 @@ import { useRef } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { FloatingPanel } from "../hud/FloatingPanel";
 import { BuildingsLayer } from "./BuildingsLayer";
+import { MapLegend } from "./MapLegend";
+import { useEngineLayers } from "./useEngineLayers";
 import { useMapLibre, type UseMapLibreResult } from "./useMapLibre";
 
 export interface MapCanvasProps {
@@ -12,6 +14,7 @@ export interface MapCanvasProps {
 export function MapCanvas({ children }: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const result = useMapLibre(containerRef);
+  useEngineLayers(result);
 
   return (
     <>
@@ -34,6 +37,12 @@ export function MapCanvas({ children }: MapCanvasProps) {
         </FloatingPanel>
       )}
       <BuildingsLayer {...result} />
+      {/* Centrada abajo, entre el panel de simulación (izq.) y el de operaciones (der.). */}
+      <div className="pointer-events-none fixed bottom-4 left-1/2 z-10 -translate-x-1/2">
+        <div className="pointer-events-auto">
+          <MapLegend />
+        </div>
+      </div>
       {children?.(result)}
     </>
   );

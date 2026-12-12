@@ -14,6 +14,10 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] }),
   ],
+  // El Worker del Motor se crea con `type: "module"`: el bundle debe ser ES.
+  worker: {
+    format: "es",
+  },
   test: {
     environment: "jsdom",
     globals: true,

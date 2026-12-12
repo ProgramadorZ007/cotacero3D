@@ -268,21 +268,25 @@ export function createSimulatedDataSource(): SimulationDataSource {
       const pumps: PumpPlacement[] = [...PUMP_CANDIDATES]
         .sort((a, b) => b.benefit - a.benefit || a.id.localeCompare(b.id))
         .slice(0, kk)
-        .map(
-          (c): PumpPlacement => ({
-            id: c.id,
-            nodeId: c.nodeId,
-            position: c.position,
-            radiusM: c.radiusM,
-            expectedLevelReduction: c.expectedLevelReduction,
-            coveredCellIds: c.coveredCellIds,
-            active: c.active,
-          }),
-        );
+        .map((c): PumpPlacement => ({
+          id: c.id,
+          nodeId: c.nodeId,
+          position: c.position,
+          radiusM: c.radiusM,
+          expectedLevelReduction: c.expectedLevelReduction,
+          coveredCellIds: c.coveredCellIds,
+          active: c.active,
+        }));
+
+      const edgeLevels = new Map<EdgeId, FloodLevel>();
+      for (const e of leveled) {
+        if (e.level >= 2) edgeLevels.set(e.edge.id, e.level);
+      }
 
       return {
         maxLevel,
         ambulanceRoute: buildRoute(leveled),
+        edgeLevels,
         pumps,
         incidents,
         bulletins,

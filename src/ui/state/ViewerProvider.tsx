@@ -2,17 +2,18 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useMemo,
   useReducer,
   useState,
+  useSyncExternalStore,
   type Dispatch,
   type ReactNode,
 } from "react";
 import type { EdgeId } from "../../types/domain";
-import type {
-  SimulationDataSource,
-  SimulationSnapshot,
-} from "../../data/simulated/types";
+import type { SimulationSnapshot } from "../../data/simulated/types";
+import type { RoadNetwork } from "../../data/engine/types";
+import type { DataPhase, EngineSession } from "./useEngineSession";
 import {
   initialViewerState,
   viewerReducer,
@@ -32,17 +33,25 @@ export interface ViewerContextValue {
   /** Tramos bloqueados por reportes ciudadanos confirmados en Nivel 3 (módulo de triaje). */
   reportBlockedEdgeIds: readonly EdgeId[];
   setReportBlockedEdgeIds: (ids: readonly EdgeId[]) => void;
+  /** Red vial activa (motor o respaldo simulado). */
+  network: RoadNetwork;
+  /** Fase de carga de datos. */
+  phase: DataPhase;
+  /** Aviso en español de carga o cálculo fallido; null si no hay. */
+  notice: string | null;
+  /** true mientras el motor recalcula el snapshot. */
+  computing: boolean;
 }
 
 const ViewerContext = createContext<ViewerContextValue | null>(null);
 const SnapshotContext = createContext<SimulationSnapshot | null>(null);
 
 export interface ViewerProviderProps {
-  dataSource: SimulationDataSource;
+  session: EngineSession;
   children: ReactNode;
 }
 
-export function ViewerProvider({ dataSource, children }: ViewerProviderProps) {
+export function ViewerProvider({ session, children }: ViewerProviderProps) {
   const [state, dispatch] = useReducer(viewerReducer, initialViewerState);
   const [basemapError, setBasemapError] = useState(false);
   const [buildingsError, setBuildingsError] = useState(false);
@@ -50,10 +59,18 @@ export function ViewerProvider({ dataSource, children }: ViewerProviderProps) {
     readonly EdgeId[]
   >([]);
 
-  const snapshot = useMemo(
-    () => dataSource.getSnapshot(state.scenario, state.hour, state.k),
-    [dataSource, state.scenario, state.hour, state.k],
+  const { feed, network, phase, notice } = session;
+  const { snapshot, computing } = useSyncExternalStore(
+    feed.subscribe,
+    feed.getState,
   );
+
+  // Cualquier cambio de escenario, hora, k o bloqueos solicita un nuevo c�lculo.
+  // El alimentador del motor fusiona solicitudes iguales a la en curso.
+  const { scenario, hour, k } = state;
+  useEffect(() => {
+    feed.request({ scenario, hour, k, blockedEdgeIds: reportBlockedEdgeIds });
+  }, [feed, scenario, hour, k, reportBlockedEdgeIds]);
 
   const value = useMemo<ViewerContextValue>(
     () => ({
@@ -65,8 +82,21 @@ export function ViewerProvider({ dataSource, children }: ViewerProviderProps) {
       setBuildingsError,
       reportBlockedEdgeIds,
       setReportBlockedEdgeIds,
+      network,
+      phase,
+      notice,
+      computing,
     }),
-    [state, basemapError, buildingsError, reportBlockedEdgeIds],
+    [
+      state,
+      basemapError,
+      buildingsError,
+      reportBlockedEdgeIds,
+      network,
+      phase,
+      notice,
+      computing,
+    ],
   );
 
   return (

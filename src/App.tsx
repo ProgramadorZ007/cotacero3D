@@ -1,12 +1,10 @@
-import { createSimulatedDataSource } from "./data/simulated/simulatedDataSource";
+import { useEngineSession } from "./ui/state/useEngineSession";
 import { PanelErrorBoundary } from "./ui/hud/PanelErrorBoundary";
 import { RightPanel } from "./ui/hud/RightPanel";
 import { SimulationPanel } from "./ui/hud/SimulationPanel";
 import { TopBar } from "./ui/hud/TopBar";
 import { MapCanvas } from "./ui/map/MapCanvas";
 import { ViewerProvider, useViewer } from "./ui/state/ViewerProvider";
-
-const dataSource = createSimulatedDataSource();
 
 function Hud() {
   const { state } = useViewer();
@@ -39,8 +37,9 @@ function Hud() {
 }
 
 function App() {
+  const session = useEngineSession();
   return (
-    <ViewerProvider dataSource={dataSource}>
+    <ViewerProvider session={session}>
       <MapCanvas />
       <Hud />
     </ViewerProvider>

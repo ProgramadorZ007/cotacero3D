@@ -7,9 +7,7 @@ import type {
 } from "../../types/domain";
 
 export type ScenarioId =
-  | "pronostico-48h"
-  | "tormenta-moderada"
-  | "nino-costero";
+  "pronostico-48h" | "tormenta-moderada" | "nino-costero";
 export type ViewMode = "operador" | "ciudadano";
 export type TabId = "rutas" | "motobombas" | "incidentes" | "alertas";
 
@@ -37,6 +35,10 @@ export interface ComparisonIndicator {
 export interface SimulationSnapshot {
   maxLevel: FloodLevel;
   ambulanceRoute: RouteResult | null;
+  /** Nombre del destino de la ambulancia (hospital), si hay ruta. */
+  ambulanceDestinationName?: string;
+  /** Solo niveles 2 y 3; un tramo ausente equivale a Nivel 1. */
+  edgeLevels: ReadonlyMap<EdgeId, FloodLevel>;
   /** Ranking; longitud <= K. */
   pumps: readonly PumpPlacement[];
   incidents: readonly IncidentReport[];

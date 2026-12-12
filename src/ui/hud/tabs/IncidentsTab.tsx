@@ -1,5 +1,4 @@
 import { ShieldCheck } from "lucide-react";
-import { FIXTURE_EDGES } from "../../../data/simulated/fixtures";
 import { CitizenReportForm } from "../../../features/triaje/CitizenReportForm";
 import { OperatorTriageQueue } from "../../../features/triaje/OperatorTriageQueue";
 import {
@@ -72,12 +71,12 @@ function VerifiedReports() {
  * Operador: cola de triaje.
  */
 export function IncidentsTab() {
-  const { state, setReportBlockedEdgeIds } = useViewer();
+  const { state, setReportBlockedEdgeIds, network } = useViewer();
 
   if (state.view === "ciudadano") {
     return (
       <div className="flex flex-col gap-3">
-        <CitizenReportForm edges={FIXTURE_EDGES} />
+        <CitizenReportForm edges={network.edges} />
         <VerifiedReports />
       </div>
     );
@@ -85,7 +84,7 @@ export function IncidentsTab() {
 
   return (
     <OperatorTriageQueue
-      edges={FIXTURE_EDGES}
+      edges={network.edges}
       onReportsChanged={setReportBlockedEdgeIds}
     />
   );
