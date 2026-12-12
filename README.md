@@ -85,4 +85,12 @@ El motor corre en un Web Worker. `src/engine/purity.test.ts` falla si el motor i
 
 ## AWS
 
-El directorio `amplify/` define auth, datos, almacenamiento y la Lambda `clasificar-foto`, que usa el modelo `us.amazon.nova-lite-v1:0` de Amazon Bedrock. **No está desplegado.** Sin `amplify_outputs.json`, el triaje usa el clasificador local de respaldo.
+El directorio `amplify/` define auth, datos, almacenamiento y la Lambda `clasificar-foto`, que usa el modelo `us.amazon.nova-lite-v1:0` de Amazon Bedrock (Converse con `toolChoice` forzado).
+
+- Sandbox: `npx.cmd ampx sandbox --once` (us-east-1). Genera `amplify_outputs.json`, que no se versiona.
+- Sin `amplify_outputs.json`, el triaje usa el clasificador local de respaldo.
+- Flujo verificado E2E como invitado: foto a S3 → `createReport` → stream de DynamoDB → Lambda → Nova Lite → sugerencia en DynamoDB (`origenSugerencia = AI_BEDROCK`).
+- El invitado no puede `updateReport`, `deleteReport`, fijar campos de triaje al crear, borrar fotos ni subir fuera de `public/reports/` (AppSync devuelve `Unauthorized`, S3 `AccessDenied`).
+- La sugerencia llega al cliente por sondeo (`get`/`list`): la Lambda escribe directo en DynamoDB y AppSync no emite `onUpdateReport` para esas escrituras.
+- El resumen ejecutivo de Alertas es una plantilla determinista (sin IA).
+- Hosting: `amplify.yml` despliega el backend de la rama con `ampx pipeline-deploy` y construye `dist/`.

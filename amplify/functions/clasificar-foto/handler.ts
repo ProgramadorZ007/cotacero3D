@@ -38,7 +38,8 @@ import {
 
 const MODEL_ID = process.env.MODEL_ID ?? 'us.amazon.nova-lite-v1:0';
 const BEDROCK_REGION = process.env.BEDROCK_REGION ?? 'us-east-1';
-const BUCKET_NAME = process.env.cotaceroFotos_BUCKET_NAME;
+// Amplify Gen 2 inyecta el bucket como <NOMBRE_EN_SNAKE>_BUCKET_NAME (verificado en la Lambda desplegada).
+const BUCKET_NAME = process.env.COTACERO_FOTOS_BUCKET_NAME;
 
 // Clientes fuera del handler para reutilizar conexiones entre invocaciones.
 const s3 = new S3Client({});
@@ -68,7 +69,10 @@ type SuggestionWrite = {
 };
 
 async function readPhoto(key: string): Promise<{ bytes: Uint8Array; contentType?: string } | null> {
-  if (!BUCKET_NAME) return null;
+  if (!BUCKET_NAME) {
+    console.error('Falta COTACERO_FOTOS_BUCKET_NAME: no se puede leer la foto');
+    return null;
+  }
   const object = await s3.send(new GetObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
   if (!object.Body) return null;
   if ((object.ContentLength ?? 0) > MAX_IMAGE_BYTES) {
@@ -91,7 +95,23 @@ async function classifyWithBedrock(bytes: Uint8Array, format: 'jpeg' | 'png' | '
   );
   // Se lee el input estructurado del toolUse; no se parsea texto ni Markdown.
   const toolUse = response.output?.message?.content?.find((block) => block.toolUse?.name === TRIAGE_TOOL_NAME)?.toolUse;
-  return parseTriageToolInput(toolUse?.input);
+  const parsed = parseTriageToolInput(toolUse?.input);
+  // Evidencia auditable (sin imagen ni texto del ciudadano): modelo, stopReason, tokens y validez del toolUse.
+  console.log(
+    JSON.stringify({
+      evento: parsed ? 'bedrock_tooluse_ok' : 'bedrock_tooluse_invalido',
+      modelId: MODEL_ID,
+      stopReason: response.stopReason,
+      toolUse: Boolean(toolUse),
+      inputTokens: response.usage?.inputTokens,
+      outputTokens: response.usage?.outputTokens,
+      latencyMs: response.metrics?.latencyMs,
+      severidad: parsed?.severidad,
+      urgencia: parsed?.urgencia,
+      confianza: parsed?.confianza,
+    }),
+  );
+  return parsed;
 }
 
 async function writeSuggestion(table: string, id: string, s: SuggestionWrite): Promise<void> {

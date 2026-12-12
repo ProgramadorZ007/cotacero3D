@@ -4,7 +4,7 @@
  * así el bundle local no descarga aws-amplify.
  *
  * Flujo (ver .kiro/specs/03-triaje-alertas/design.md):
- *  1. uploadPhoto -> S3 public/reports/<id>.jpg (guest: write)
+ *  1. uploadPhoto -> S3 public/reports/<uuid-v4>.jpg (guest: write, sin delete)
  *  2. createRemoteReport -> Report.create (guest: create). El guest no puede fijar campos de triaje.
  *  3. La Lambda clasificar-foto se dispara por DynamoDB Streams (INSERT), llama a Bedrock y
  *     escribe la sugerencia con su rol IAM.
@@ -79,6 +79,16 @@ export function toRemoteSnapshot(rec: ReportRecord): RemoteReportSnapshot | null
   };
 }
 
+/** UUID v4 con el CSPRNG del navegador (randomUUID solo existe en contextos seguros). */
+export function uuidV4(): string {
+  if (typeof globalThis.crypto.randomUUID === 'function') return globalThis.crypto.randomUUID();
+  const b = globalThis.crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 export function createAmplifyAdapter(outputs: Record<string, unknown>): TriajeCloudAdapter {
@@ -89,10 +99,11 @@ export function createAmplifyAdapter(outputs: Record<string, unknown>): TriajeCl
   return {
     isCloudConfigured: () => Promise.resolve(true),
 
-    async uploadPhoto({ reportId, data, contentType }: UploadPhotoInput) {
-      const safeId = reportId.replace(/[^a-zA-Z0-9_-]/g, '');
+    // El guest tiene write en public/reports/*: cada subida usa un UUID v4 nuevo, así un cliente
+    // no puede adivinar ni sobrescribir la foto de otro reporte. El vínculo queda en Report.s3Key.
+    async uploadPhoto({ data, contentType }: UploadPhotoInput) {
       const result = await uploadData({
-        path: `public/reports/${safeId}.jpg`,
+        path: `public/reports/${uuidV4()}.jpg`,
         data,
         options: { contentType },
       }).result;

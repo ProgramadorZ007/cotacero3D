@@ -1,0 +1,27 @@
+version: 1
+# Amplify Hosting (Gen 2): despliega el backend de la rama y luego construye el visor.
+# `npm ci` falla con el lock actual por dependencias empaquetadas inconsistentes de
+# @aws-amplify/data-construct (exige @opentelemetry/core@2.0.0 y trae 2.8.0). Hasta que
+# el upstream lo corrija se usa `npm install`, que respeta el lock salvo esa entrada.
+backend:
+  phases:
+    build:
+      commands:
+        - node --version
+        - npm install --no-audit --no-fund --cache .npm --prefer-offline
+        # Genera amplify_outputs.json en la raíz antes del build del frontend.
+        - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+frontend:
+  phases:
+    build:
+      commands:
+        - test -f amplify_outputs.json
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .npm/**/*
+      - node_modules/**/*

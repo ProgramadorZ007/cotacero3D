@@ -8,7 +8,8 @@ import { clasificarFoto } from './functions/clasificar-foto/resource';
 import { storage } from './storage/resource';
 
 /**
- * Backend CotaCero M4 (us-east-1). NO desplegado: requiere `npx ampx sandbox` con confirmación.
+ * Backend CotaCero M4 (us-east-1). Sandbox desplegado y verificado E2E (2026-12-12):
+ * stack amplify-cotacero3d-Usuario-sandbox-266b6e27e6. Hosting: ver amplify.yml.
  */
 const backend = defineBackend({ auth, data, storage, clasificarFoto });
 

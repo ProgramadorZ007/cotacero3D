@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Copy, FileText, LoaderCircle, Megaphone, MessageSquare, Share2, Sparkles } from 'lucide-react';
+import { Copy, FileText, LoaderCircle, Megaphone, MessageSquare, Share2 } from 'lucide-react';
 import { getTriajeStore, useTriajeStore, type TriajeStore } from '../triaje/triajeStore';
 import type { TriageReport } from '../triaje/types';
 import { LevelBadge } from '../triaje/ui';
@@ -21,7 +21,10 @@ export interface AlertDispatcherProps {
   /** Rutas alternas calculadas por el motor de ruteo (M2). */
   alternateRoutes?: readonly AlternateRoute[];
   areaName?: string;
-  /** Conector opcional a Bedrock para el resumen ejecutivo (STUB en esta fase). */
+  /**
+   * Conector opcional a Bedrock para el resumen ejecutivo. No hay backend para él: sin invocador,
+   * la UI rotula el resultado como "Plantilla determinista COER" y no sugiere IA.
+   */
   executiveSummaryInvoker?: ExecutiveSummaryOptions['invoke'];
   className?: string;
   /** Dentro del panel lateral: sin fondo propio. */
@@ -140,13 +143,13 @@ export function AlertDispatcher({
 
       <div className="space-y-2 border-t border-slate-800 pt-3">
         <button type="button" className={`${BUTTON_GHOST} w-full`} onClick={() => void handleSummary()} disabled={summaryLoading || !hasData}>
-          {summaryLoading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Sparkles className="h-4 w-4" aria-hidden="true" />}
-          Resumen ejecutivo
+          {summaryLoading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <FileText className="h-4 w-4" aria-hidden="true" />}
+          {executiveSummaryInvoker ? 'Resumen ejecutivo' : 'Resumen ejecutivo · Plantilla determinista COER'}
         </button>
         {summary && (
           <div className="space-y-1 rounded-lg border border-slate-800 bg-slate-900/60 p-3 text-xs">
             <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-slate-400">
-              {summary.source === 'AI_BEDROCK' ? 'IA Bedrock' : 'Plantilla local'}
+              {summary.source === 'AI_BEDROCK' ? 'IA Bedrock' : 'Plantilla determinista COER'}
             </span>
             <p className="leading-relaxed text-slate-300">{summary.text}</p>
           </div>
